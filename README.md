@@ -3,7 +3,7 @@ https://w3id.org/urbanmobility/ · documentation: https://nourelhoudaelgadi.gith
 
 A semantic knowledge base for urban mobility and public transportation, with a specific focus on Demand-Responsive Transport (DRT) services.
 
-This repository holds the ontology (version 1.1.0), its documentation website, local copies of the ontologies that it imports, and the knowledge graph (the modules populated with their instances). Open `index.html`, or the GitHub Pages address of this repository.
+This repository holds the ontology (version 1.1.0), its documentation website and local copies of the ontologies that it imports. Open `index.html`, or the GitHub Pages address of this repository.
 
 ## Contents
 
@@ -21,11 +21,6 @@ ontology/                            the four modules and the ontologies they im
   Sem_Event.rdf                        Simple Event Model (SEM)
   transportdisruption.owl              Transport Disruption ontology
   catalog-v001.xml                     catalog for Protégé
-instances/                           knowledge graph
-  DRT_instances.rdf
-  GTFS_instances.rdf.zip
-  Urban_Infrastructure_instances.rdf.zip
-  catalog-v001.xml
 ```
 
 ## Modules
@@ -66,19 +61,7 @@ Run them with a reasoner that supports SWRL built-ins (Pellet, or the SWRLTab of
 
 ## Knowledge graph
 
-The folder `instances/` holds the knowledge graph of version 1.1.0, that is the modules populated with their instances:
-
-| File | Content |
-|---|---|
-| `DRT_instances.rdf` | DRT module with the customers, reservations, passengers, rides and trips, and 10 simulated events (`Ev_SIM_001` to `Ev_SIM_010`) and their impacts |
-| `GTFS_instances.rdf.zip` | GTFS module with the public transport network: agency, routes, trips, stops, stop times, calendars, calendar dates and shapes |
-| `Urban_Infrastructure_instances.rdf.zip` | Infrastructure module with the road network: road segments, intersections, streets, roundabouts, traffic signs and lights, neighbourhoods, municipalities and the DRT shuttles |
-
-`GTFS_instances.rdf` (105 MB) and `Urban_Infrastructure_instances.rdf` (33 MB) are compressed, because GitHub refuses files over 100 MB. Unzip both in `instances/`, then open `instances/DRT_instances.rdf` in Protégé: the catalog `instances/catalog-v001.xml` links the GTFS and Infrastructure modules to their instance files, and the other imports to `ontology/`.
-
-`Urban_Infrastructure_instances.rdf` contains data derived from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
-
-Version 1.0.0 of the knowledge graph, with the former namespaces and names, is published on Zenodo: https://doi.org/10.5281/zenodo.20054329
+The knowledge graphs, that is the modules populated with their instances, are not in this repository. Version 1.0.0, with the former namespaces and names, is published on Zenodo: https://doi.org/10.5281/zenodo.20054329
 
 ## Changes in version 1.1.0
 
