@@ -63,32 +63,6 @@ Run them with a reasoner that supports SWRL built-ins (Pellet, or the SWRLTab of
 
 The knowledge graphs, that is the modules populated with their instances, are not in this repository. Version 1.0.0, with the former namespaces and names, is published on Zenodo: https://doi.org/10.5281/zenodo.20054329
 
-## Changes in version 1.1.0
-
-- Persistent w3id.org IRIs replace the `http://www.semanticweb.org/...` namespaces of version 1.0.0.
-- Every class, property and individual has an English `rdfs:label` and `rdfs:comment`; the website shows the same text.
-- Ontology metadata (title, description, creators, licence, version, citation, preferred prefix).
-- Infrastructure: the 28 latitude and longitude properties are replaced by one property `Infrastructure:point`, a GeoSPARQL WKT point (`"POINT(longitude latitude)"^^geosparql:wktLiteral`).
-- GTFS: datatypes aligned with the GTFS reference (identifiers, codes, languages, phone numbers and times as text; dates as `xsd:date`; sequences as non-negative integers).
-- Corrections: links from DRT to GTFS restored, direction of `GTFS:hasException`, granularity individuals typed.
-- Removed: `DRT:maxRideFactor`, `DRT:requestID`, `GTFS:coversArea`, `GTFS:operatesOnRoute` (same meaning as `GTFS:hasRoute`).
-- Renamed (accents, apostrophe or spelling in the IRI):
-
-| Version 1.0.0 | Version 1.1.0 |
-|---|---|
-| `DRT:Capacité` | `DRT:capacity` |
-| `DRT:Cout` | `DRT:cost` |
-| `DRT:duréeTrajet` | `DRT:journeyDuration` |
-| `GTFS:adress` | `GTFS:address` |
-| `GTFS:offersupportTo` | `GTFS:offersSupportTo` |
-| `GTFS:appliesTotrip` | `GTFS:bookingRuleAppliesToTrip` |
-| `Infrastructure:Type_d'activité` | `Infrastructure:activityType` |
-| `Infrastructure:sinuosité` | `Infrastructure:segmentSinuosity` |
-| `Infrastructure:Longeursegment` | `Infrastructure:LongueurSegment` |
-| `Infrastructure:courvaturemax` | `Infrastructure:curvatureMax` |
-| `Infrastructure:RondAbout` | `Infrastructure:Roundabout` |
-| `Infrastructure:IdRondAbout` | `Infrastructure:IdRoundabout` |
-| `Infrastructure:RondAboutEquippedBy` | `Infrastructure:RoundaboutEquippedBy` |
 
 ## How to cite
 
