@@ -76,4 +76,5 @@ edge [fontname="Overpass", fontsize=11, color="#8795a1", fontcolor="#5a6977", ar
 "Infrastructure:Train" -> "Infrastructure:vehicle" [arrowhead=onormal, arrowsize=1.0, class="sub", tooltip="subclass of"];
 "Infrastructure:vehicle" -> "Infrastructure:UrbanEntity" [arrowhead=onormal, arrowsize=1.0, class="sub", tooltip="subclass of"];
 "Infrastructure:Weather_sensor" -> "Infrastructure:Sensor" [arrowhead=onormal, arrowsize=1.0, class="sub", tooltip="subclass of"];
+"Infrastructure:Pedestrians" -> "Infrastructure:UrbanEntity" [arrowhead=onormal, arrowsize=1.0, class="sub", tooltip="subclass of"];
 }

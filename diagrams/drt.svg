@@ -64,7 +64,7 @@
 <!-- DRT:Driver -->
 <g id="node8" class="node own m&#45;drt">
 <title>DRT:Driver</title>
-<g id="a_node8"><a xlink:href="#Driver" xlink:title="DRT:Driver: A person who drives the vehicle during a ride or, for an autonomous shuttle, supervises it.">
+<g id="a_node8"><a xlink:href="#Driver" xlink:title="DRT:Driver: A person who drives or supervises the vehicle during a ride.">
 <path fill="#fdeee6" stroke="#c2410c" stroke-width="1.4" d="M451.17,-269C451.17,-269 400.83,-269 400.83,-269 395.67,-269 390.5,-263.83 390.5,-258.67 390.5,-258.67 390.5,-248.33 390.5,-248.33 390.5,-243.17 395.67,-238 400.83,-238 400.83,-238 451.17,-238 451.17,-238 456.33,-238 461.5,-243.17 461.5,-248.33 461.5,-248.33 461.5,-258.67 461.5,-258.67 461.5,-263.83 456.33,-269 451.17,-269"/>
 <text text-anchor="start" x="407" y="-255.6" font-family="Overpass" font-size="13.00" fill="#14212b">Driver</text>
 <text text-anchor="start" x="399.5" y="-245" font-family="Overpass" font-size="10.00" fill="#5a6977">2 attributes</text>

@@ -101,7 +101,7 @@
 <!-- DRT:Driver -->
 <g id="node6" class="node own m&#45;drt">
 <title>DRT:Driver</title>
-<g id="a_node6"><a xlink:href="#Driver" xlink:title="DRT:Driver: A person who drives the vehicle during a ride or, for an autonomous shuttle, supervises it.">
+<g id="a_node6"><a xlink:href="#Driver" xlink:title="DRT:Driver: A person who drives or supervises the vehicle during a ride.">
 <path fill="#fdeee6" stroke="#c2410c" stroke-width="1.4" d="M203,-24C203,-24 163,-24 163,-24 159,-24 155,-20 155,-16 155,-16 155,-8 155,-8 155,-4 159,0 163,0 163,0 203,0 203,0 207,0 211,-4 211,-8 211,-8 211,-16 211,-16 211,-20 207,-24 203,-24"/>
 <text text-anchor="start" x="164" y="-8.6" font-family="Overpass" font-size="13.00" fill="#14212b">Driver</text>
 </a>
