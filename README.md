@@ -61,8 +61,7 @@ Run them with a reasoner that supports SWRL built-ins (Pellet, or the SWRLTab of
 
 ## Knowledge graph
 
-The knowledge graphs, that is the modules populated with their instances, are not in this repository. Version 1.0.0, with the former namespaces and names, is published on Zenodo: https://doi.org/10.5281/zenodo.20054329
-
+The knowledge graphs, that is the modules populated with their instances, are not in this repository: they are published on Zenodo, https://doi.org/10.5281/zenodo.20054329
 
 ## How to cite
 
