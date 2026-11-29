@@ -10,7 +10,7 @@ This repository holds the ontology (version 1.1.0), its documentation website an
 ```
 index.html, drt.html, gtfs.html,     documentation website (GitHub Pages)
 infrastructure.html, event.html,
-assets/, diagrams/
+rules.html, assets/, diagrams/
 ontology/                            the four modules and the ontologies they import
   drt.rdf, drt.ttl                     DRT core
   gtfs.rdf, gtfs.ttl                   GTFS service
@@ -55,7 +55,7 @@ Open `ontology/drt.rdf`. The catalog `ontology/catalog-v001.xml`, in the same fo
 
 ## SWRL rules of the YeloFlex application
 
-The DRT module contains 17 SWRL rules written for the YeloFlex project, an on-demand transport service operated by autonomous shuttles in La Rochelle (France). They infer the physical state of road segments (comfortable or not), the road segments and stops blocked by events, and the categories of sensitive requests used by the route optimiser. Their thresholds are choices of that application. See the [DRT page](drt.html#rules).
+The DRT module contains 17 SWRL rules written for the YeloFlex project, an on-demand transport service operated by autonomous shuttles in La Rochelle (France). They infer the physical state of road segments (comfortable or not), the road segments and stops blocked by events, and the categories of sensitive requests used by the route optimiser. Their thresholds are choices of that application, and the types of events that they test are examples taken from the Transport Disruption ontology. See the [rules page](rules.html), which shows the main rules.
 
 Run them with a reasoner that supports SWRL built-ins (Pellet, or the SWRLTab of Protégé). HermiT does not accept SWRL built-ins.
 
