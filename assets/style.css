@@ -397,8 +397,11 @@ table.dtx th[scope=row], table.dtx td:first-child { white-space: nowrap; }
 
 /* reused terms: one table per kind of term */
 table.reuse-k td.term-c .src{display:block;margin-top:3px;font-size:.8rem}table.reuse-k td.term-c .src a{color:var(--muted)}
-table.reuse-k td.kg-c{white-space:nowrap}
+table.reuse-k td.kg-c,table.reuse-k td.kind-c{white-space:nowrap}
 table.reuse-k td.rules-c{min-width:6em}
+h3.from-mod{margin-top:1.6em;display:flex;align-items:center;gap:.4em}
+p.inst-title{margin:.8em 0 .3em}
+p.unused{margin-top:1.2em}
 
 /* SWRL rules page */
 pre.swrl{white-space:pre-wrap;line-height:1.9}
