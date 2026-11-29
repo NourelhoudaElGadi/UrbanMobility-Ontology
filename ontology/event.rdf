@@ -17,7 +17,7 @@
      xmlns:dcterms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/urbanmobility/event">
         <owl:versionIRI rdf:resource="https://w3id.org/urbanmobility/event/1.1.0"/>
-        <owl:imports rdf:resource="http://semanticweb.cs.vu.nl/2009/11/sem/"/>
+        <owl:imports rdf:resource="file:/C:/Users/nelgad01/Desktop/Ontologie_data_model/Sem_Event.rdf"/>
         <owl:imports rdf:resource="http://purl.org/td/transportdisruption"/>
         <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.20054329</dcterms:bibliographicCitation>
         <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#gYearMonth">2026-10</dcterms:created>

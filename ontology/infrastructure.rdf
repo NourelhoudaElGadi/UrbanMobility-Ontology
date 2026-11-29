@@ -1392,7 +1392,7 @@
     <owl:DatatypeProperty rdf:about="https://w3id.org/urbanmobility/infrastructure#point">
         <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/infrastructure#UrbanEntity"/>
         <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#wktLiteral"/>
-        <rdfs:comment xml:lang="en">Location of an urban entity as a point, given as a GeoSPARQL WKT literal (geosparql:wktLiteral): POINT(longitude latitude), for example POINT(-1.151 46.159). Without an explicit coordinate reference system, GeoSPARQL reads the point in WGS 84 (CRS84), longitude first.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Location of an urban entity as a point, given as a GeoSPARQL WKT literal (geosparql:wktLiteral): POINT(longitude latitude), for example POINT(-1.151 46.159). Without an explicit coordinate reference system, GeoSPARQL reads the point in WGS 84 (CRS84), longitude first. This property replaces the separate latitude and longitude properties of version 1.0.0.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/infrastructure"/>
         <rdfs:label xml:lang="en">point (WKT)</rdfs:label>
     </owl:DatatypeProperty>

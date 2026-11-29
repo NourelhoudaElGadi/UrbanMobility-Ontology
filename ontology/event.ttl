@@ -457,8 +457,8 @@ Events:impact a owl:Class ;
     dcterms:title "Urban-Mobility-Ontology: Events and impacts module"@en ;
     vann:preferredNamespacePrefix "Events" ;
     vann:preferredNamespaceUri "https://w3id.org/urbanmobility/event#"^^xsd:anyURI ;
-    owl:imports <http://purl.org/td/transportdisruption>,
-        <http://semanticweb.cs.vu.nl/2009/11/sem/> ;
+    owl:imports <file:/C:/Users/nelgad01/Desktop/Ontologie_data_model/Sem_Event.rdf>,
+        <http://purl.org/td/transportdisruption> ;
     owl:versionIRI <https://w3id.org/urbanmobility/event/1.1.0> ;
     owl:versionInfo "1.1.0" ;
     foaf:homepage <https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/event.html> .

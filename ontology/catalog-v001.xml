@@ -11,5 +11,6 @@
     <uri id="Imports Wizard Entry" name="http://www.opengis.net/ont/geosparql" uri="geo.rdf"/>
     <uri id="Imports Wizard Entry" name="http://www.w3.org/2006/time" uri="owltime.rdf"/>
     <uri id="Imports Wizard Entry" name="http://semanticweb.cs.vu.nl/2009/11/sem/" uri="Sem_Event.rdf"/>
+    <uri id="Imports Wizard Entry" name="file:/C:/Users/nelgad01/Desktop/Ontologie_data_model/Sem_Event.rdf" uri="Sem_Event.rdf"/>
     <uri id="Imports Wizard Entry" name="http://purl.org/td/transportdisruption" uri="transportdisruption.owl"/>
 </catalog>
