@@ -1,0 +1,3 @@
+# Knowledge graph files once unzipped: they are published as .zip, because GitHub refuses files over 100 MB
+instances/GTFS_instances.rdf
+instances/Urban_Infrastructure_instances.rdf
