@@ -35,6 +35,8 @@ vann:preferredNamespaceUri a owl:AnnotationProperty .
 
 rdfs:seeAlso a owl:AnnotationProperty .
 
+xsd:gYear a rdfs:Datatype .
+
 foaf:homepage a owl:AnnotationProperty .
 
 GTFS:Agency_id a owl:DatatypeProperty ;
@@ -147,7 +149,7 @@ GTFS:area_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the area."@en ;
     rdfs:domain GTFS:Area ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:area_name a owl:DatatypeProperty ;
     rdfs:label "area name"@en ;
@@ -175,7 +177,7 @@ GTFS:attribution_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the attribution record."@en ;
     rdfs:domain GTFS:Attribution ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:attribution_phone a owl:DatatypeProperty ;
     rdfs:label "attribution phone"@en ;
@@ -224,7 +226,7 @@ GTFS:booking_rule_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the booking rule."@en ;
     rdfs:domain GTFS:BookingRule ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:booking_type a owl:DatatypeProperty ;
     rdfs:label "booking type"@en ;
@@ -245,7 +247,7 @@ GTFS:contains_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of a fare zone that must be traversed for the fare rule to apply."@en ;
     rdfs:domain GTFS:FareRule ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:continuous_drop_off a owl:DatatypeProperty ;
     rdfs:label "continuous drop off"@en ;
@@ -308,7 +310,7 @@ GTFS:destination_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the destination fare zone."@en ;
     rdfs:domain GTFS:FareRule ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:direction_id a owl:DatatypeProperty ;
     rdfs:label "direction ID"@en ;
@@ -392,14 +394,14 @@ GTFS:fare_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the fare definition."@en ;
     rdfs:domain GTFS:FareAttribute ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:fare_media_id a owl:DatatypeProperty ;
     rdfs:label "fare media ID"@en ;
     rdfs:comment "Identifier of the fare media."@en ;
     rdfs:domain GTFS:FareMedia ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:fare_media_name a owl:DatatypeProperty ;
     rdfs:label "fare media name"@en ;
@@ -420,7 +422,7 @@ GTFS:fare_product_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the fare product."@en ;
     rdfs:domain GTFS:FareProduct ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:fare_product_name a owl:DatatypeProperty ;
     rdfs:label "fare product name"@en ;
@@ -777,7 +779,7 @@ GTFS:leg_group_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the fare leg rule group."@en ;
     rdfs:domain GTFS:FareLegRule ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:length a owl:DatatypeProperty ;
     rdfs:label "length"@en ;
@@ -791,7 +793,7 @@ GTFS:level_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the level."@en ;
     rdfs:domain GTFS:Level ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:level_index a owl:DatatypeProperty ;
     rdfs:label "level index"@en ;
@@ -812,7 +814,7 @@ GTFS:location_group_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the location group."@en ;
     rdfs:domain GTFS:LocationGroup ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:location_group_name a owl:DatatypeProperty ;
     rdfs:label "location group name"@en ;
@@ -854,7 +856,7 @@ GTFS:min_transfer_time a owl:DatatypeProperty ;
     rdfs:comment "Minimum transfer time, in seconds, required between services."@en ;
     rdfs:domain GTFS:Transfer ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:nonNegativeInteger .
 
 GTFS:min_width a owl:DatatypeProperty ;
     rdfs:label "min width"@en ;
@@ -875,7 +877,7 @@ GTFS:network_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the network."@en ;
     rdfs:domain GTFS:Network ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:network_name a owl:DatatypeProperty ;
     rdfs:label "network name"@en ;
@@ -903,7 +905,7 @@ GTFS:origin_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the origin fare zone."@en ;
     rdfs:domain GTFS:FareRule ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:parent_station a owl:DatatypeProperty ;
     rdfs:label "parent station"@en ;
@@ -924,7 +926,7 @@ GTFS:pathway_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the pathway."@en ;
     rdfs:domain GTFS:Pathway ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:pathway_mode a owl:DatatypeProperty ;
     rdfs:label "pathway mode"@en ;
@@ -1170,7 +1172,7 @@ GTFS:shape_pt_sequence a owl:DatatypeProperty,
     rdfs:comment "Sequence number of a point within the shape."@en ;
     rdfs:domain GTFS:Shapes ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:nonNegativeInteger .
 
 GTFS:signposted_as a owl:DatatypeProperty ;
     rdfs:label "signposted as"@en ;
@@ -1282,7 +1284,7 @@ GTFS:stop_sequence a owl:DatatypeProperty ;
     rdfs:comment "Sequence number of the stop within the trip."@en ;
     rdfs:domain GTFS:StopTimes ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:nonNegativeInteger .
 
 GTFS:stop_timezone a owl:DatatypeProperty ;
     rdfs:label "stop timezone"@en ;
@@ -1324,7 +1326,7 @@ GTFS:timeframe_group_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the timeframe group."@en ;
     rdfs:domain GTFS:TimeFrame ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 GTFS:timepoint a owl:DatatypeProperty ;
     rdfs:label "timepoint"@en ;
@@ -1450,7 +1452,7 @@ GTFS:zone_id a owl:DatatypeProperty ;
     rdfs:comment "Identifier of the fare zone associated with the stop."@en ;
     rdfs:domain GTFS:Stops ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/gtfs> ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:string .
 
 <https://orcid.org/0000-0002-1599-9326> rdfs:label "Alain Bouju" .
 
@@ -1668,7 +1670,6 @@ GTFS:Stops a owl:Class ;
     vann:preferredNamespacePrefix "GTFS" ;
     vann:preferredNamespaceUri "https://w3id.org/urbanmobility/gtfs#"^^xsd:anyURI ;
     owl:imports <http://www.opengis.net/ont/geosparql> ;
-    owl:priorVersion <http://www.semanticweb.org/hp/ontologies/2024/transport> ;
     owl:versionIRI <https://w3id.org/urbanmobility/gtfs/1.1.0> ;
     owl:versionInfo "1.1.0" ;
     foaf:homepage <https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/gtfs.html> .

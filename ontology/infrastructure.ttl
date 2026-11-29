@@ -96,6 +96,8 @@ geosparql:sfOverlaps a owl:ObjectProperty ;
     rdfs:domain geosparql:SpatialObject ;
     rdfs:range geosparql:SpatialObject .
 
+xsd:gYearMonth a rdfs:Datatype .
+
 foaf:homepage a owl:AnnotationProperty .
 
 Infrastructure:AdressBat a owl:DatatypeProperty,
@@ -300,83 +302,6 @@ Infrastructure:LargeurSegment a owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range xsd:decimal .
 
-Infrastructure:LatitudeR a owl:DatatypeProperty ;
-    rdfs:label "roundabout latitude"@en ;
-    rdfs:comment "Latitude of the roundabout."@en ;
-    rdfs:domain Infrastructure:Roundabout ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_C a owl:DatatypeProperty ;
-    rdfs:label "municipality latitude"@en ;
-    rdfs:comment "Latitude of the reference point of the municipality."@en ;
-    rdfs:domain Infrastructure:Municipalities ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_Cap a owl:DatatypeProperty ;
-    rdfs:label "sensor latitude"@en ;
-    rdfs:comment "Latitude of the sensor."@en ;
-    rdfs:domain Infrastructure:Sensor ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_Feu a owl:DatatypeProperty ;
-    rdfs:label "traffic light latitude"@en ;
-    rdfs:comment "Latitude of the traffic light."@en ;
-    rdfs:domain Infrastructure:Traffic_light ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_I a owl:DatatypeProperty ;
-    rdfs:label "intersection latitude"@en ;
-    rdfs:comment "Latitude of the intersection."@en ;
-    rdfs:domain Infrastructure:Intersection ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_Q a owl:DatatypeProperty ;
-    rdfs:label "neighbourhood latitude"@en ;
-    rdfs:comment "Latitude of the reference point of the neighbourhood."@en ;
-    rdfs:domain Infrastructure:Neighborhood ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_R a owl:DatatypeProperty ;
-    rdfs:label "street latitude"@en ;
-    rdfs:comment "Latitude of the reference point of the street."@en ;
-    rdfs:domain Infrastructure:Streets ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_pan a owl:DatatypeProperty ;
-    rdfs:label "traffic sign latitude"@en ;
-    rdfs:comment "Latitude of the traffic sign."@en ;
-    rdfs:domain Infrastructure:Traffic_signs ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_poi a owl:DatatypeProperty ;
-    rdfs:label "area of interest latitude"@en ;
-    rdfs:comment "Latitude of the area of interest."@en ;
-    rdfs:domain Infrastructure:AreaOfInterest ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_rech a owl:DatatypeProperty ;
-    rdfs:label "charging station latitude"@en ;
-    rdfs:comment "Latitude of the charging station."@en ;
-    rdfs:domain Infrastructure:Charging_station ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Latitude_zon a owl:DatatypeProperty ;
-    rdfs:label "parking area latitude"@en ;
-    rdfs:comment "Latitude of the parking area."@en ;
-    rdfs:domain Infrastructure:Parking ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
 Infrastructure:Lidar_sensor a owl:Class ;
     rdfs:label "lidar sensor"@en ;
     rdfs:comment "A sensor that uses laser light to measure distances and detect objects."@en ;
@@ -389,97 +314,6 @@ Infrastructure:LocatedOnStreet a owl:ObjectProperty ;
     rdfs:domain Infrastructure:Road_markings ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range Infrastructure:Road_segment .
-
-Infrastructure:LonObs a owl:DatatypeProperty ;
-    rdfs:label "obstacle longitude"@en ;
-    rdfs:comment "Longitude of the obstacle."@en ;
-    rdfs:domain Infrastructure:Obstacles ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:LongitudeMarquage a owl:DatatypeProperty ;
-    rdfs:label "road marking longitude"@en ;
-    rdfs:comment "Longitude of the road marking."@en ;
-    rdfs:domain Infrastructure:Road_markings ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:LongitudeR a owl:DatatypeProperty ;
-    rdfs:label "roundabout longitude"@en ;
-    rdfs:comment "Longitude of the roundabout."@en ;
-    rdfs:domain Infrastructure:Roundabout ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_C a owl:DatatypeProperty ;
-    rdfs:label "municipality longitude"@en ;
-    rdfs:comment "Longitude of the reference point of the municipality."@en ;
-    rdfs:domain Infrastructure:Municipalities ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_Cap a owl:DatatypeProperty ;
-    rdfs:label "sensor longitude"@en ;
-    rdfs:comment "Longitude of the sensor."@en ;
-    rdfs:domain Infrastructure:Sensor ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_Feu a owl:DatatypeProperty ;
-    rdfs:label "traffic light longitude"@en ;
-    rdfs:comment "Longitude of the traffic light."@en ;
-    rdfs:domain Infrastructure:Traffic_light ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_I a owl:DatatypeProperty ;
-    rdfs:label "intersection longitude"@en ;
-    rdfs:comment "Longitude of the intersection."@en ;
-    rdfs:domain Infrastructure:Intersection ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_Q a owl:DatatypeProperty ;
-    rdfs:label "neighbourhood longitude"@en ;
-    rdfs:comment "Longitude of the reference point of the neighbourhood."@en ;
-    rdfs:domain Infrastructure:Neighborhood ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_R a owl:DatatypeProperty ;
-    rdfs:label "street longitude"@en ;
-    rdfs:comment "Longitude of the reference point of the street."@en ;
-    rdfs:domain Infrastructure:Streets ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_pan a owl:DatatypeProperty ;
-    rdfs:label "traffic sign longitude"@en ;
-    rdfs:comment "Longitude of the traffic sign."@en ;
-    rdfs:domain Infrastructure:Traffic_signs ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_poi a owl:DatatypeProperty ;
-    rdfs:label "area of interest longitude"@en ;
-    rdfs:comment "Longitude of the area of interest."@en ;
-    rdfs:domain Infrastructure:AreaOfInterest ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_rech a owl:DatatypeProperty ;
-    rdfs:label "charging station longitude"@en ;
-    rdfs:comment "Longitude of the charging station."@en ;
-    rdfs:domain Infrastructure:Charging_station ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:Longitude_zon a owl:DatatypeProperty ;
-    rdfs:label "parking area longitude"@en ;
-    rdfs:comment "Longitude of the parking area."@en ;
-    rdfs:domain Infrastructure:Parking ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
 
 Infrastructure:Longueur a owl:DatatypeProperty ;
     rdfs:label "street length"@en ;
@@ -824,14 +658,14 @@ Infrastructure:connectedToIntersection a owl:ObjectProperty ;
 
 Infrastructure:coordBegin a owl:DatatypeProperty ;
     rdfs:label "start coordinates"@en ;
-    rdfs:comment "Coordinates of the start point of the street (WKT point)."@en ;
+    rdfs:comment "Start point of the street, given as a GeoSPARQL WKT literal: POINT(longitude latitude)."@en ;
     rdfs:domain Infrastructure:Streets ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range geosparql:wktLiteral .
 
 Infrastructure:coordEnd a owl:DatatypeProperty ;
     rdfs:label "end coordinates"@en ;
-    rdfs:comment "Coordinates of the end point of the street (WKT point)."@en ;
+    rdfs:comment "End point of the street, given as a GeoSPARQL WKT literal: POINT(longitude latitude)."@en ;
     rdfs:domain Infrastructure:Streets ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range geosparql:wktLiteral .
@@ -914,27 +748,6 @@ Infrastructure:isPartOfMunicipalities a owl:ObjectProperty ;
     rdfs:range Infrastructure:Municipalities ;
     rdfs:subPropertyOf geosparql:sfWithin .
 
-Infrastructure:latObs a owl:DatatypeProperty ;
-    rdfs:label "obstacle latitude"@en ;
-    rdfs:comment "Latitude of the obstacle."@en ;
-    rdfs:domain Infrastructure:Obstacles ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:latitudeMarquage a owl:DatatypeProperty ;
-    rdfs:label "road marking latitude"@en ;
-    rdfs:comment "Latitude of the road marking."@en ;
-    rdfs:domain Infrastructure:Road_markings ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
-Infrastructure:latitudeSecteur a owl:DatatypeProperty ;
-    rdfs:label "industrial zone latitude"@en ;
-    rdfs:comment "Latitude of the industrial zone."@en ;
-    rdfs:domain Infrastructure:Industrial_Zone ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
-
 Infrastructure:lightOrientation a owl:DatatypeProperty ;
     rdfs:label "traffic light orientation"@en ;
     rdfs:comment "Orientation of the traffic light."@en ;
@@ -950,13 +763,6 @@ Infrastructure:locatedInNeighborhood a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range Infrastructure:Neighborhood ;
     rdfs:subPropertyOf geosparql:sfWithin .
-
-Infrastructure:longitudeSecteur a owl:DatatypeProperty ;
-    rdfs:label "industrial zone longitude"@en ;
-    rdfs:comment "Longitude of the industrial zone."@en ;
-    rdfs:domain Infrastructure:Industrial_Zone ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range xsd:decimal .
 
 Infrastructure:maxSpeed a owl:DatatypeProperty ;
     rdfs:label "maximum speed"@en ;
@@ -1007,6 +813,13 @@ Infrastructure:parked_in a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range Infrastructure:Parking .
 
+Infrastructure:point a owl:DatatypeProperty ;
+    rdfs:label "point (WKT)"@en ;
+    rdfs:comment "Location of an urban entity as a point, given as a GeoSPARQL WKT literal (geosparql:wktLiteral): POINT(longitude latitude), for example POINT(-1.151 46.159). Without an explicit coordinate reference system, GeoSPARQL reads the point in WGS 84 (CRS84), longitude first. This property replaces the separate latitude and longitude properties of version 1.0.0."@en ;
+    rdfs:domain Infrastructure:UrbanEntity ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
+    rdfs:range geosparql:wktLiteral .
+
 Infrastructure:segmentSinuosity a owl:DatatypeProperty ;
     rdfs:label "segment sinuosity"@en ;
     rdfs:comment "Sinuosity of the road segment: the ratio between its length and the straight-line distance between its ends."@en ;
@@ -1056,33 +869,8 @@ Infrastructure:IsPartOfStreet a owl:ObjectProperty ;
 Infrastructure:Pedestrians a owl:Class ;
     rdfs:label "pedestrian"@en ;
     rdfs:comment "People walking along streets, crossing roads or using sidewalks."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
-
-geosparql:wktLiteral a rdfs:Datatype .
-
-Infrastructure:DRT_Shuttle a owl:Class ;
-    rdfs:label "DRT shuttle"@en ;
-    rdfs:comment "A vehicle temporarily assigned to the demand-responsive transport (DRT) service. It can stop playing this role without ceasing to be the same vehicle."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf Infrastructure:vehicle .
-
-Infrastructure:Sidewalk a owl:Class ;
-    rdfs:label "sidewalk"@en ;
-    rdfs:comment "A paved pathway adjacent to a street, intended for pedestrian use."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty geosparql:hasGeometry ;
-            owl:someValuesFrom geosparql:Geometry ],
-        geosparql:Feature,
-        Infrastructure:UrbanEntity .
-
-geosparql:sfTouches a owl:ObjectProperty ;
-    rdfs:domain geosparql:SpatialObject ;
-    rdfs:range geosparql:SpatialObject .
-
-geosparql:sfWithin a owl:ObjectProperty ;
-    rdfs:domain geosparql:SpatialObject ;
-    rdfs:range geosparql:SpatialObject .
+    rdfs:subClassOf Infrastructure:UrbanEntity .
 
 Infrastructure:AreaOfInterest a owl:Class ;
     rdfs:label "area of interest"@en ;
@@ -1104,10 +892,11 @@ Infrastructure:Charging_station a owl:Class ;
         geosparql:Feature,
         Infrastructure:UrbanEntity .
 
-Infrastructure:GranularityLevel a owl:Class ;
-    rdfs:label "granularity level"@en ;
-    rdfs:comment "The level of spatial granularity of an urban entity: micro (street level), meso (neighbourhood level) or macro (municipality level)."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
+Infrastructure:DRT_Shuttle a owl:Class ;
+    rdfs:label "DRT shuttle"@en ;
+    rdfs:comment "A vehicle temporarily assigned to the demand-responsive transport (DRT) service. It can stop playing this role without ceasing to be the same vehicle."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
+    rdfs:subClassOf Infrastructure:vehicle .
 
 Infrastructure:Obstacles a owl:Class ;
     rdfs:label "obstacle"@en ;
@@ -1121,6 +910,8 @@ Infrastructure:Traffic_light a owl:Class ;
     rdfs:comment "A traffic signal that controls the movement of vehicles and pedestrians with red, amber and green lights."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf Infrastructure:Traffic_control .
+
+geosparql:wktLiteral a rdfs:Datatype .
 
 Infrastructure:Industrial_Zone a owl:Class ;
     rdfs:label "industrial zone"@en ;
@@ -1139,9 +930,9 @@ Infrastructure:Parking a owl:Class ;
     rdfs:subClassOf geosparql:Feature,
         Infrastructure:UrbanEntity .
 
-Infrastructure:Traffic_control a owl:Class ;
-    rdfs:label "traffic control"@en ;
-    rdfs:comment "The signs, traffic lights and road markings that regulate traffic and warn or inform drivers and pedestrians."@en ;
+Infrastructure:Sidewalk a owl:Class ;
+    rdfs:label "sidewalk"@en ;
+    rdfs:comment "A paved pathway adjacent to a street, intended for pedestrian use."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
@@ -1149,15 +940,18 @@ Infrastructure:Traffic_control a owl:Class ;
         geosparql:Feature,
         Infrastructure:UrbanEntity .
 
-Infrastructure:Building a owl:Class ;
-    rdfs:label "building"@en ;
-    rdfs:comment "A building located along a street."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty geosparql:hasGeometry ;
-            owl:someValuesFrom geosparql:Geometry ],
-        geosparql:Feature,
-        Infrastructure:UrbanEntity .
+geosparql:sfTouches a owl:ObjectProperty ;
+    rdfs:domain geosparql:SpatialObject ;
+    rdfs:range geosparql:SpatialObject .
+
+geosparql:sfWithin a owl:ObjectProperty ;
+    rdfs:domain geosparql:SpatialObject ;
+    rdfs:range geosparql:SpatialObject .
+
+Infrastructure:GranularityLevel a owl:Class ;
+    rdfs:label "granularity level"@en ;
+    rdfs:comment "The level of spatial granularity of an urban entity: micro (street level), meso (neighbourhood level) or macro (municipality level)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
 
 Infrastructure:Traffic_signs a owl:Class ;
     rdfs:label "traffic sign"@en ;
@@ -1178,6 +972,26 @@ Infrastructure:Intersection a owl:Class ;
 Infrastructure:Municipalities a owl:Class ;
     rdfs:label "municipality"@en ;
     rdfs:comment "A municipality: the territory of a city or a town, delimited in space and represented by a polygon or a multipolygon. Its identity is given by its spatial extent and its boundaries."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty geosparql:hasGeometry ;
+            owl:someValuesFrom geosparql:Geometry ],
+        geosparql:Feature,
+        Infrastructure:UrbanEntity .
+
+Infrastructure:Traffic_control a owl:Class ;
+    rdfs:label "traffic control"@en ;
+    rdfs:comment "The signs, traffic lights and road markings that regulate traffic and warn or inform drivers and pedestrians."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty geosparql:hasGeometry ;
+            owl:someValuesFrom geosparql:Geometry ],
+        geosparql:Feature,
+        Infrastructure:UrbanEntity .
+
+Infrastructure:Building a owl:Class ;
+    rdfs:label "building"@en ;
+    rdfs:comment "A building located along a street."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
@@ -1209,18 +1023,18 @@ Infrastructure:Sensor a owl:Class ;
         geosparql:Feature,
         Infrastructure:UrbanEntity .
 
-Infrastructure:vehicle a owl:Class ;
-    rdfs:label "vehicle"@en ;
-    rdfs:comment "A motorised or non-motorised means of transport used on roads to move people or goods."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf Infrastructure:UrbanEntity .
-
 Infrastructure:Road_markings a owl:Class ;
     rdfs:label "road marking"@en ;
     rdfs:comment "Road surface markings that guide traffic, such as lane lines, crosswalks and directional arrows."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf geosparql:Feature,
         Infrastructure:UrbanEntity .
+
+Infrastructure:vehicle a owl:Class ;
+    rdfs:label "vehicle"@en ;
+    rdfs:comment "A motorised or non-motorised means of transport used on roads to move people or goods."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
+    rdfs:subClassOf Infrastructure:UrbanEntity .
 
 geosparql:hasGeometry a owl:ObjectProperty ;
     rdfs:domain geosparql:Feature ;
@@ -1239,13 +1053,13 @@ Infrastructure:Road_segment a owl:Class ;
         geosparql:Feature,
         Infrastructure:UrbanEntity .
 
+geosparql:Feature a owl:Class ;
+    rdfs:subClassOf geosparql:SpatialObject .
+
 Infrastructure:UrbanEntity a owl:Class ;
     rdfs:label "urban entity"@en ;
     rdfs:comment "Any entity of the urban and peri-urban environment considered in mobility modelling. It is the top class of the infrastructure module."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
-
-geosparql:Feature a owl:Class ;
-    rdfs:subClassOf geosparql:SpatialObject .
 
 Infrastructure:Streets a owl:Class ;
     rdfs:label "street"@en ;
@@ -1265,7 +1079,7 @@ geosparql:SpatialObject a owl:Class .
     dcterms:creator <https://orcid.org/0000-0002-1599-9326>,
         <https://orcid.org/0000-0002-7792-8953>,
         <https://orcid.org/0009-0000-4334-4557> ;
-    dcterms:description "Module of the Urban-Mobility-Ontology that represents the urban environment in which public transport services and autonomous shuttles operate: road segments, streets, intersections, roundabouts, road markings, traffic controls, sensors, buildings, neighbourhoods and municipalities, together with vehicles and pedestrians. Urban entities are organised in three levels of granularity: micro (street level), meso (neighbourhood level) and macro (municipality level). Spatial classes are GeoSPARQL features."@en ;
+    dcterms:description "Module of the Urban-Mobility-Ontology that represents the urban environment in which public transport and on-demand transport services operate: road segments, streets, intersections, roundabouts, road markings, traffic controls, sensors, buildings, neighbourhoods and municipalities, together with vehicles and pedestrians. Urban entities are organised in three levels of granularity: micro (street level), meso (neighbourhood level) and macro (municipality level). Spatial classes are GeoSPARQL features."@en ;
     dcterms:identifier <https://doi.org/10.5281/zenodo.20054329> ;
     dcterms:isPartOf <https://w3id.org/urbanmobility/> ;
     dcterms:language "en" ;
@@ -1275,7 +1089,6 @@ geosparql:SpatialObject a owl:Class .
     vann:preferredNamespacePrefix "Infrastructure" ;
     vann:preferredNamespaceUri "https://w3id.org/urbanmobility/infrastructure#"^^xsd:anyURI ;
     owl:imports <http://www.opengis.net/ont/geosparql> ;
-    owl:priorVersion <http://www.semanticweb.org/hp/ontologies/2024/7/Modélisation> ;
     owl:versionIRI <https://w3id.org/urbanmobility/infrastructure/1.1.0> ;
     owl:versionInfo "1.1.0" ;
     foaf:homepage <https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/infrastructure.html> .

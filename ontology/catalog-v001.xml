@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-    <uri id="module-drt" name="https://w3id.org/urbanmobility/drt" uri="drt.rdf"/>
-    <uri id="module-gtfs" name="https://w3id.org/urbanmobility/gtfs" uri="gtfs.rdf"/>
-    <uri id="module-infrastructure" name="https://w3id.org/urbanmobility/infrastructure" uri="infrastructure.rdf"/>
-    <uri id="module-event" name="https://w3id.org/urbanmobility/event" uri="event.rdf"/>
-    <uri id="module-drt-rules" name="https://w3id.org/urbanmobility/drt-rules" uri="drt-rules.rdf"/>
+    <uri id="Imports Wizard Entry" name="https://w3id.org/urbanmobility/drt" uri="drt.rdf"/>
+    <uri id="Imports Wizard Entry" name="https://w3id.org/urbanmobility/drt/1.1.0" uri="drt.rdf"/>
+    <uri id="Imports Wizard Entry" name="https://w3id.org/urbanmobility/gtfs" uri="gtfs.rdf"/>
+    <uri id="Imports Wizard Entry" name="https://w3id.org/urbanmobility/gtfs/1.1.0" uri="gtfs.rdf"/>
+    <uri id="Imports Wizard Entry" name="https://w3id.org/urbanmobility/infrastructure" uri="infrastructure.rdf"/>
+    <uri id="Imports Wizard Entry" name="https://w3id.org/urbanmobility/infrastructure/1.1.0" uri="infrastructure.rdf"/>
+    <uri id="Imports Wizard Entry" name="https://w3id.org/urbanmobility/event" uri="event.rdf"/>
+    <uri id="Imports Wizard Entry" name="https://w3id.org/urbanmobility/event/1.1.0" uri="event.rdf"/>
+    <uri id="Imports Wizard Entry" name="http://www.opengis.net/ont/geosparql" uri="geo.rdf"/>
+    <uri id="Imports Wizard Entry" name="http://www.w3.org/2006/time" uri="owltime.rdf"/>
+    <uri id="Imports Wizard Entry" name="http://semanticweb.cs.vu.nl/2009/11/sem/" uri="Sem_Event.rdf"/>
+    <uri id="Imports Wizard Entry" name="http://purl.org/td/transportdisruption" uri="transportdisruption.owl"/>
 </catalog>

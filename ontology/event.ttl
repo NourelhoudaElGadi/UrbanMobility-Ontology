@@ -1,15 +1,12 @@
 @prefix Dtx: <http://purl.org/td/transportdisruption#> .
 @prefix Events: <https://w3id.org/urbanmobility/event#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix event: <http://purl.org/NET/c4dm/event.owl#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix sem: <http://semanticweb.cs.vu.nl/2009/11/sem/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix time: <http://www.w3.org/2006/time#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -40,124 +37,128 @@ vann:preferredNamespacePrefix a owl:AnnotationProperty .
 
 vann:preferredNamespaceUri a owl:AnnotationProperty .
 
-sem:Object a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Object> a owl:Class ;
     rdfs:label "Object" ;
     rdfs:comment "Objects are passive, inanimate Actors." ;
-    rdfs:subClassOf sem:Actor ;
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Actor> ;
     skos:broadMatch <http://sw.opencyc.org/2009/04/07/concept/en/SomethingExisting>,
         <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#endurant> ;
     skos:closeMatch <http://www.ontologyportal.org/translations/SUMO.owl.txt#Object>,
         <http://www8.informatik.uni-erlangen.de/IMMD8/Services/cidoc-crm/erlangen-crm_090330_5_0_1.owl#E19.Physical_Object>,
         <http://www8.informatik.uni-erlangen.de/IMMD8/Services/cidoc-crm/erlangen-crm_090330_5_0_1.owl#E21.Person> ;
-    skos:narrowMatch event:Factor,
-        event:Product,
-        dcmitype:PhysicalObject,
+    skos:narrowMatch <http://purl.org/NET/c4dm/event.owl#Factor>,
+        <http://purl.org/NET/c4dm/event.owl#Product>,
+        <http://purl.org/dc/dcmitype/PhysicalObject>,
         dcterms:PhysicalResource .
 
-sem:Temporary a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Temporary> a owl:Class ;
     rdfs:label "Temporary" ;
     rdfs:comment "Temporaries are properties that only hold during a certain Time, which is either indicated with the sem:hasTime property to an instance of sem:Time, or with the sem:hasTimeStamp property to some timestamp(s)." ;
-    rdfs:subClassOf sem:Constraint .
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Constraint> .
 
-sem:accordingTo a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/accordingTo> a owl:ObjectProperty ;
     rdfs:label "according to" ;
     rdfs:comment "According to is used to state which Authority sais that a property constrained by the View Constraint is true." ;
-    rdfs:domain sem:View ;
-    rdfs:range sem:Authority .
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/View> ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Authority> .
 
-sem:actorType a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/actorType> a owl:ObjectProperty ;
     rdfs:label "has actor type" ;
     rdfs:comment "Has actor type is used to assign a type to an actor." ;
-    rdfs:domain sem:Actor ;
-    rdfs:range sem:ActorType ;
-    rdfs:subPropertyOf sem:type .
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/Actor> ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/ActorType> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/type> .
 
-sem:eventType a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/eventType> a owl:ObjectProperty ;
     rdfs:label "has event type" ;
     rdfs:comment "Has event type is used to assign a type to an event." ;
-    rdfs:domain sem:Event ;
-    rdfs:range sem:EventType ;
-    rdfs:subPropertyOf sem:type .
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/Event> ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/EventType> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/type> .
 
-sem:hasActor a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasActor> a owl:ObjectProperty ;
     rdfs:label "has Actor" ;
     rdfs:comment "Has actor is used to state which Actors or Objects participate in an Event." ;
-    rdfs:range sem:Actor ;
-    rdfs:subPropertyOf sem:eventProperty ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Actor> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/eventProperty> ;
     skos:exactMatch <http://linkedevents.org/ontology/involved> ;
     skos:narrowMatch <http://www.kulttuurisampo.fi/ebkr/agent> .
 
-sem:hasEarliestBeginTimeStamp a owl:DatatypeProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasEarliestBeginTimeStamp> a owl:DatatypeProperty ;
     rdfs:label "has earliest begin timestamp" ;
     rdfs:comment "Has earliest begin timestamp is used to indicate the earliest possible starting time of an uncertain time interval." ;
-    rdfs:subPropertyOf sem:hasBeginTimeStamp .
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/hasBeginTimeStamp> .
 
-sem:hasEarliestEndTimeStamp a owl:DatatypeProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasEarliestEndTimeStamp> a owl:DatatypeProperty ;
     rdfs:label "has earliest end timestamp" ;
     rdfs:comment "Has earliest end timestamp is used to indicate the earliest possible ending time of an uncertain time interval." ;
-    rdfs:subPropertyOf sem:hasEndTimeStamp .
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/hasEndTimeStamp> .
 
-sem:hasLatestBeginTimeStamp a owl:DatatypeProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasLatestBeginTimeStamp> a owl:DatatypeProperty ;
     rdfs:label "has latest begin timestamp" ;
     rdfs:comment "Has latest begin timestamp is used to indicate the latest possible starting time of an uncertain time interval." ;
-    rdfs:subPropertyOf sem:hasBeginTimeStamp .
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/hasBeginTimeStamp> .
 
-sem:hasLatestEndTimeStamp a owl:DatatypeProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasLatestEndTimeStamp> a owl:DatatypeProperty ;
     rdfs:label "has latest end timestamp" ;
     rdfs:comment "Has latest end timestamp is used to indicate the latest possible ending time of an uncertain time interval." ;
-    rdfs:subPropertyOf sem:hasEndTimeStamp .
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/hasEndTimeStamp> .
 
-sem:hasPlace a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasPlace> a owl:ObjectProperty ;
     rdfs:label "has Place" ;
     rdfs:comment "Has place is used to state in which Place(s) an Event happened. Coordinates can be attached to the Place with the W3C Geospatial Vocabulary (http://www.w3.org/2005/Incubator/geo/XGR-geo-20071023/)." ;
-    rdfs:range sem:Place ;
-    rdfs:subPropertyOf sem:eventProperty ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Place> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/eventProperty> ;
     skos:exactMatch <http://www.kulttuurisampo.fi/ebkr/place> ;
     skos:narrowMatch <http://linkedevents.org/ontology/inSpace> .
 
-sem:hasSubEvent a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasSubEvent> a owl:ObjectProperty ;
     rdfs:label "has subevent" ;
     rdfs:comment "Has subevent connects an Event to other Events that belong to it. This is a very generic property that does not mean the subevents fully define the superconcept or that there is any causal relationship." ;
-    rdfs:domain sem:Event ;
-    rdfs:range sem:Event ;
-    rdfs:subPropertyOf sem:eventProperty ;
-    owl:inverseOf sem:subEventOf ;
-    skos:exactMatch event:sub_event .
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/Event> ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Event> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/eventProperty> ;
+    owl:inverseOf <http://semanticweb.cs.vu.nl/2009/11/sem/subEventOf> ;
+    skos:exactMatch <http://purl.org/NET/c4dm/event.owl#sub_event> .
 
-sem:hasSubType a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasSubType> a owl:ObjectProperty ;
     rdfs:label "has subtype" ;
     rdfs:comment "Has sub type is used to state that a type falls under another type. This is a generic aggregation relation that is used to generalize over various hierarchical relations that can exist between types." ;
-    rdfs:domain sem:Type ;
-    rdfs:range sem:Type ;
-    owl:inverseOf sem:subTypeOf .
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/Type> ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Type> ;
+    owl:inverseOf <http://semanticweb.cs.vu.nl/2009/11/sem/subTypeOf> .
 
-sem:hasTime a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasTime> a owl:ObjectProperty ;
     rdfs:label "has Time" ;
     rdfs:comment "Has time is used to indicate at which time an Event took place or when a property under the Temporary Constraint is valid. Has time points to a symbolic representation of time, which allows semantic relations between time resources. (see http://www.w3.org/TR/owl-time/)" ;
-    rdfs:range sem:Time ;
-    rdfs:subPropertyOf sem:eventProperty ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Time> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/eventProperty> ;
     skos:broadMatch <http://linkedevents.org/ontology/atTime> .
 
-sem:placeType a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/placeType> a owl:ObjectProperty ;
     rdfs:label "has place type" ;
     rdfs:comment "Has place type is used to assign a type to a place." ;
-    rdfs:domain sem:Place ;
-    rdfs:range sem:PlaceType ;
-    rdfs:subPropertyOf sem:type .
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/Place> ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/PlaceType> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/type> .
 
-sem:roleType a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/roleType> a owl:ObjectProperty ;
     rdfs:label "has role type" ;
     rdfs:comment "Has role type is used to assign a role type to a Role property constraint. This role is a subspecification of the eventProperty which it constrains. For example, if an Event hasActor an Actor and this property is given a Role Constraint, then roleType can be used to assign a role to the participation of the Actor in the Event indicated by hasActor." ;
-    rdfs:domain sem:Role ;
-    rdfs:range sem:RoleType ;
-    rdfs:subPropertyOf sem:type .
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/Role> ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/RoleType> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/type> .
 
-sem:timeType a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/timeType> a owl:ObjectProperty ;
     rdfs:label "has time type" ;
     rdfs:comment "Has time type is used to assign a type to a time individual." ;
-    rdfs:domain sem:Time ;
-    rdfs:range sem:TimeType ;
-    rdfs:subPropertyOf sem:type .
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/Time> ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/TimeType> ;
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/type> .
+
+xsd:date a rdfs:Datatype .
+
+xsd:gYearMonth a rdfs:Datatype .
 
 skos:broadMatch a owl:AnnotationProperty .
 
@@ -176,28 +177,28 @@ Events:AffectsActor a owl:ObjectProperty ;
     rdfs:comment "Links an impact to an actor that it affects, such as a passenger, a vehicle or an operator."@en ;
     rdfs:domain Events:impact ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/event> ;
-    rdfs:range sem:Actor .
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Actor> .
 
 Events:HasImpact a owl:ObjectProperty ;
     rdfs:label "has impact"@en ;
     rdfs:comment "Links an event to an impact that it causes."@en ;
-    rdfs:domain event:Event ;
+    rdfs:domain <http://purl.org/NET/c4dm/event.owl#Event> ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/event> ;
     rdfs:range Events:impact .
 
 Events:HasLocation a owl:ObjectProperty ;
     rdfs:label "has location"@en ;
     rdfs:comment "Links an event to the place where it occurs, such as a road segment or a stop."@en ;
-    rdfs:domain sem:Event ;
+    rdfs:domain <http://semanticweb.cs.vu.nl/2009/11/sem/Event> ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/event> ;
-    rdfs:range sem:Place .
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Place> .
 
 Events:ImpactsOnPlace a owl:ObjectProperty ;
     rdfs:label "impacts on place"@en ;
     rdfs:comment "Links a place impact to the place that it affects, such as a road segment or a stop."@en ;
     rdfs:domain Events:PlaceImpact ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/event> ;
-    rdfs:range sem:Place .
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Place> .
 
 <http://linkedevents.org/ontology/Event> rdfs:isDefinedBy <http://linkedevents.org/ontology/> .
 
@@ -207,15 +208,15 @@ Events:ImpactsOnPlace a owl:ObjectProperty ;
 
 <http://linkedevents.org/ontology/involved> rdfs:isDefinedBy <http://linkedevents.org/ontology/> .
 
-event:Factor rdfs:isDefinedBy event: .
+<http://purl.org/NET/c4dm/event.owl#Factor> rdfs:isDefinedBy <http://purl.org/NET/c4dm/event.owl#> .
 
-event:Product rdfs:isDefinedBy event: .
+<http://purl.org/NET/c4dm/event.owl#Product> rdfs:isDefinedBy <http://purl.org/NET/c4dm/event.owl#> .
 
-event:sub_event rdfs:isDefinedBy event: .
+<http://purl.org/NET/c4dm/event.owl#sub_event> rdfs:isDefinedBy <http://purl.org/NET/c4dm/event.owl#> .
 
-dcmitype:Event rdfs:isDefinedBy dcmitype: .
+<http://purl.org/dc/dcmitype/Event> rdfs:isDefinedBy <http://purl.org/dc/dcmitype/> .
 
-dcmitype:PhysicalObject rdfs:isDefinedBy dcmitype: .
+<http://purl.org/dc/dcmitype/PhysicalObject> rdfs:isDefinedBy <http://purl.org/dc/dcmitype/> .
 
 dc:type rdfs:isDefinedBy dc: .
 
@@ -227,51 +228,52 @@ dcterms:Location rdfs:isDefinedBy dcterms: .
 
 dcterms:PhysicalResource rdfs:isDefinedBy dcterms: .
 
-sem:ActorType a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/ActorType> a owl:Class ;
     rdfs:label "Actor type" ;
     rdfs:comment "EventType contains all resources that are used to classify Actors, e.g. person" ;
-    rdfs:subClassOf sem:Type .
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Type> .
 
-sem:EventType a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/EventType> a owl:Class ;
     rdfs:label "Event type" ;
     rdfs:comment "EventType contains all resources that are used to classify Events, e.g. meeting." ;
-    rdfs:subClassOf sem:Type .
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Type> .
 
-sem:PlaceType a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/PlaceType> a owl:Class ;
     rdfs:label "Place type" ;
     rdfs:comment "EventType contains all resources that are used to classify Places, e.g. river." ;
-    rdfs:subClassOf sem:Type .
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Type> .
 
-sem:Role a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Role> a owl:Class ;
     rdfs:label "Role" ;
     rdfs:comment "Roles are properties with a subspecified function or position indicated by a RoleType in the scope of an Event. For example, the sem:hasActor property can be subspecified with the RoleType attacker, to denote that the type of participation of the Actor in the scope of the Event is \"attacker\". The sem:hasPlace property can be subspecified with the RoleType origin, to denote that within the scope of the Event it is the origin." ;
-    rdfs:subClassOf sem:Constraint ;
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Constraint> ;
     skos:relatedMatch <http://sw.opencyc.org/2009/04/07/concept/en/Role>,
         <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#region>,
         <http://www.ontologyportal.org/translations/SUMO.owl.txt#IntentionalProcess> .
 
-sem:RoleType a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/RoleType> a owl:Class ;
     rdfs:label "Role type" ;
     rdfs:comment "EventType contains all resources that are used to classify Roles, e.g. receiver." ;
-    rdfs:subClassOf sem:Type .
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Type> .
 
-sem:TimeType a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/TimeType> a owl:Class ;
     rdfs:label "Time type" ;
     rdfs:comment "EventType contains all resources that are used to classify Time, e.g. century." ;
-    rdfs:subClassOf sem:Type .
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Type> .
 
-sem:View a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/View> a owl:Class ;
     rdfs:label "View" ;
     rdfs:comment "Views are properties that only hold according to a certain Authority." ;
-    rdfs:subClassOf sem:Constraint .
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Constraint> .
 
-sem:subEventOf a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/subEventOf> a owl:ObjectProperty ;
     rdfs:label "subevent of" ;
     rdfs:comment "Inverse property of hasSubEvent" .
 
-sem:subTypeOf a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/subTypeOf> a owl:ObjectProperty ;
     rdfs:label "subtype of" ;
-    rdfs:comment "The inverse property of hasSubType." .
+    rdfs:comment "The inverse property of hasSubType." ;
+    rdfs:subPropertyOf rdfs:subClassOf .
 
 <http://sw.opencyc.org/2009/04/07/concept/en/Agent-Generic> rdfs:isDefinedBy <http://sw.opencyc.org/2009/04/07/concept/en/> .
 
@@ -307,9 +309,15 @@ sem:subTypeOf a owl:ObjectProperty ;
 
 <http://www.ontologyportal.org/translations/SUMO.owl.txt#Process> rdfs:isDefinedBy <http://www.ontologyportal.org/translations/SUMO.owl.txt#> .
 
+rdf:type a owl:ObjectProperty .
+
+rdfs:subClassOf a owl:ObjectProperty .
+
 <http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing> rdfs:isDefinedBy <http://www.w3.org/2003/01/geo/wgs84_pos#> .
 
-time:TemporalEntity rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#TemporalEntity> rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+<http://www.w3.org/2006/timeTemporalEntity> rdfs:isDefinedBy <http://www.w3.org/2006/time> .
 
 <http://www8.informatik.uni-erlangen.de/IMMD8/Services/cidoc-crm/erlangen-crm_090330_5_0_1.owl#E19.Physical_Object> rdfs:isDefinedBy <http://www8.informatik.uni-erlangen.de/IMMD8/Services/cidoc-crm/erlangen-crm_090330_5_0_1.owl#> .
 
@@ -337,31 +345,32 @@ Events:PlaceImpact a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/event> ;
     rdfs:subClassOf Events:impact .
 
-event:Event a owl:Class ;
-    rdfs:isDefinedBy event: ;
-    rdfs:subClassOf sem:Event .
+<http://purl.org/NET/c4dm/event.owl#Event> a owl:Class ;
+    rdfs:isDefinedBy <http://purl.org/NET/c4dm/event.owl#> ;
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Event> .
 
-sem:Authority a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Authority> a owl:Class ;
     rdfs:label "Authority" ;
     rdfs:comment "Authorities are entities that state SEM properties. Their nature is not specified. They can symbolize people, organizations, sources of information, etc." .
 
-sem:Time a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Time> a owl:Class ;
     rdfs:label "Time" ;
     rdfs:comment "Time contains symbolic representations of when an Event took place. Time instances do not necessarily need to have a timestamp associated with them. The Time class exists to represent semantics of time, e.g. that one thing happens before another, even though the exact timestamps are unknown." ;
-    rdfs:subClassOf sem:Core ;
-    skos:broadMatch time:TemporalEntity .
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Core> ;
+    skos:broadMatch <http://www.w3.org/2006/time#TemporalEntity>,
+        <http://www.w3.org/2006/timeTemporalEntity> .
 
-sem:hasBeginTimeStamp a owl:DatatypeProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasBeginTimeStamp> a owl:DatatypeProperty ;
     rdfs:label "has begin timestamp" ;
     rdfs:comment "Has begin timestamp is used to indicate the beginning of a time interval. Omitting the hasBeginTimeStamp while stating a hasEndTimeStamp is interpreted as an open ended interval." ;
-    rdfs:subPropertyOf sem:hasTimeStamp .
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/hasTimeStamp> .
 
-sem:hasEndTimeStamp a owl:DatatypeProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasEndTimeStamp> a owl:DatatypeProperty ;
     rdfs:label "has end timestamp" ;
     rdfs:comment "Has end timestamp is used to indicate the end of a time interval. Omitting the hasEndTimeStamp while stating a hasBeginTimeStamp is interpreted as an open ended interval." ;
-    rdfs:subPropertyOf sem:hasTimeStamp .
+    rdfs:subPropertyOf <http://semanticweb.cs.vu.nl/2009/11/sem/hasTimeStamp> .
 
-sem:hasTimeStamp a owl:DatatypeProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/hasTimeStamp> a owl:DatatypeProperty ;
     rdfs:label "has timestamp" ;
     rdfs:comment "Has timestamp is used to put time indicators on any individual. It is the most common way to state when an Event took place. There are subproperties of hasTimeStamp to represent time intervals and uncertain time intervals. If the exact moment is not known, but it is necessary to specify a certain time, use hasTime instead. All of these properties are also used to indicate the time at which a property under the Temporary Constraint is valid." ;
     skos:closeMatch <http://www.kulttuurisampo.fi/ebkr/time> .
@@ -370,16 +379,16 @@ sem:hasTimeStamp a owl:DatatypeProperty ;
 
 <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#endurant> rdfs:isDefinedBy <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#> .
 
-sem:Constraint a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Constraint> a owl:Class ;
     rdfs:label "Constraint" ;
     rdfs:comment "The SEM Constraint class contains instances of properties that have a constrained (i.e. not universal) validity. This includes time dependent validity (Temporary), validity in the guise of a specific role (Role), or validity according to a given Authority (View)." .
 
-sem:Actor a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Actor> a owl:Class ;
     rdfs:label "Actor" ;
     rdfs:comment """Actors are entities that take part in an Event, either actively or passively. Actors do not necessarily have to be sentient. They can also be objects. Actors are a thing, animate or inanimate, physical or non-physical.
 """ ;
-    rdfs:subClassOf sem:Authority,
-        sem:Core ;
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Authority>,
+        <http://semanticweb.cs.vu.nl/2009/11/sem/Core> ;
     skos:broadMatch <http://sw.opencyc.org/2009/04/07/concept/en/SomethingExisting>,
         <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#endurant> ;
     skos:closeMatch dcterms:Agent,
@@ -389,14 +398,14 @@ sem:Actor a owl:Class ;
         <http://www8.informatik.uni-erlangen.de/IMMD8/Services/cidoc-crm/erlangen-crm_090330_5_0_1.owl#E39.Actor>,
         foaf:Agent .
 
-sem:Core a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Core> a owl:Class ;
     rdfs:label "Core" ;
     rdfs:comment "The SEM Core class contains all entities that make up the context of an event: Events, Actors, Places, Times. This class is meant to be extended for each application domain." .
 
-sem:Place a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Place> a owl:Class ;
     rdfs:label "Place" ;
     rdfs:comment "Places are locations where an Event happens. They do not need to be physical places and hence do not necessarily need coordinates. Neither do they need to have any significance apart from them being the location of an Event." ;
-    rdfs:subClassOf sem:Core ;
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Core> ;
     skos:closeMatch dcterms:Location,
         <http://sw.opencyc.org/2009/04/07/concept/en/EnduringThing-Localized>,
         <http://www.ontologyportal.org/translations/SUMO.owl.txt#GeographicArea>,
@@ -404,7 +413,7 @@ sem:Place a owl:Class ;
     skos:narrowMatch <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#PhysicalRegion>,
         <http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing> .
 
-sem:eventProperty a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/eventProperty> a owl:ObjectProperty ;
     rdfs:label "event property" ;
     rdfs:comment "Event properties connect Events to other SEM Core entities." .
 
@@ -413,22 +422,23 @@ Events:impact a owl:Class ;
     rdfs:comment "An effect of an event. The module separates the effects on the travel plans of agents (Dtx:DisruptiveImpact) from the effects on places of the transport network (PlaceImpact)."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/event> .
 
-sem:Event a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Event> a owl:Class ;
     rdfs:label "Event" ;
     rdfs:comment "Events are things that happen. This comprises everything from historical events to web site sessions and mythical journeys. Event is the central class of SEM." ;
-    rdfs:subClassOf sem:Core ;
+    rdfs:subClassOf <http://semanticweb.cs.vu.nl/2009/11/sem/Core> ;
     skos:broadMatch <http://linkedevents.org/ontology/Event>,
-        event:Event ;
-    skos:closeMatch dcmitype:Event,
+        <http://purl.org/NET/c4dm/event.owl#Event> ;
+    skos:closeMatch <http://purl.org/dc/dcmitype/Event>,
         <http://sw.opencyc.org/2009/04/07/concept/en/Situation>,
         <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#perdurant>,
         <http://www.ontologyportal.org/translations/SUMO.owl.txt#Process>,
         <http://www8.informatik.uni-erlangen.de/IMMD8/Services/cidoc-crm/erlangen-crm_090330_5_0_1.owl#E5.Event> .
 
-sem:type a owl:ObjectProperty ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/type> a owl:ObjectProperty ;
     rdfs:label "type property" ;
     rdfs:comment "Type is the super property of the properties that are used to indicate the type of a Core instance, eventType, actorType, placeType, timeType; and of roleType. Types can be both classes and individuals, cf. OWL 2 punning." ;
-    rdfs:range sem:Type ;
+    rdfs:range <http://semanticweb.cs.vu.nl/2009/11/sem/Type> ;
+    rdfs:subPropertyOf rdf:type ;
     skos:closeMatch dc:type ;
     skos:relatedMatch <http://www.kulttuurisampo.fi/ebkr/quality> .
 
@@ -447,13 +457,13 @@ sem:type a owl:ObjectProperty ;
     dcterms:title "Urban-Mobility-Ontology: Events and impacts module"@en ;
     vann:preferredNamespacePrefix "Events" ;
     vann:preferredNamespaceUri "https://w3id.org/urbanmobility/event#"^^xsd:anyURI ;
-    owl:imports <http://purl.org/td/transportdisruption> ;
-    owl:priorVersion <http://www.semanticweb.org/nelgad01/ontologies/2026/10/Event> ;
+    owl:imports <http://purl.org/td/transportdisruption>,
+        <http://semanticweb.cs.vu.nl/2009/11/sem/> ;
     owl:versionIRI <https://w3id.org/urbanmobility/event/1.1.0> ;
     owl:versionInfo "1.1.0" ;
     foaf:homepage <https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/event.html> .
 
-sem:Type a owl:Class ;
+<http://semanticweb.cs.vu.nl/2009/11/sem/Type> a owl:Class ;
     rdfs:label "Type" ;
     rdfs:comment "The SEM Type class contains all types of Core instances. These can be either individuals of classes themselves. This class is meant to be extended for each application domain." ;
     skos:closeMatch <http://www.loa-cnr.it/ontologies/DOLCE-Lite.owl#AbstractRegion>,
