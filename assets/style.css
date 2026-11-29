@@ -402,6 +402,10 @@ table.reuse-k td.rules-c{min-width:6em}
 h3.from-mod{margin-top:1.6em;display:flex;align-items:center;gap:.4em}
 p.inst-title{margin:.8em 0 .3em}
 p.unused{margin-top:1.2em}
+table.reuse-k td.term-c .parent{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}
+table.reuse-k td.term-c .parent,table.reuse-k td.term-c .src{white-space:normal}
+table.reuse-k td.term-c{min-width:12em}
+p.others{margin-top:1em}
 
 /* SWRL rules page */
 pre.swrl{white-space:pre-wrap;line-height:1.9}
