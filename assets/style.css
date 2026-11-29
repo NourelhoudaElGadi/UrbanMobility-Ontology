@@ -395,6 +395,11 @@ table.dtx th[scope=row], table.dtx td:first-child { white-space: nowrap; }
 /* v2.5: space between "prefix" and the prefix itself (kept when the page is translated by the browser) */
 .pfx-line > code:first-of-type, .eyebrow code { margin-left: .3em; }
 
+/* reused terms: one table per kind of term */
+table.reuse-k td.term-c .src{display:block;margin-top:3px;font-size:.8rem}table.reuse-k td.term-c .src a{color:var(--muted)}
+table.reuse-k td.kg-c{white-space:nowrap}
+table.reuse-k td.rules-c{min-width:6em}
+
 /* SWRL rules page */
 pre.swrl{white-space:pre-wrap;line-height:1.9}
 pre.swrl code{color:#14212b;font-size:.9rem}
