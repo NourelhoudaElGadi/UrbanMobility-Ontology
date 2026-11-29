@@ -10,7 +10,7 @@ This repository holds the ontology (version 1.1.0), its documentation website an
 ```
 index.html, drt.html, gtfs.html,     documentation website (GitHub Pages)
 infrastructure.html, event.html,
-rules.html, assets/, diagrams/
+assets/, diagrams/
 ontology/                            the four modules and the ontologies they import
   drt.rdf, drt.ttl                     DRT core
   gtfs.rdf, gtfs.ttl                   GTFS service
@@ -32,7 +32,7 @@ ontology/                            the four modules and the ontologies they im
 | [Urban infrastructure](infrastructure.html) | `Infrastructure:` | `https://w3id.org/urbanmobility/infrastructure` | `https://w3id.org/urbanmobility/infrastructure#` | `ontology/infrastructure.rdf`, `ontology/infrastructure.ttl` |
 | [Events and impacts](event.html) | `Events:` | `https://w3id.org/urbanmobility/event` | `https://w3id.org/urbanmobility/event#` | `ontology/event.rdf`, `ontology/event.ttl` |
 
-The `.rdf` files (RDF/XML) are the reference files. The `.ttl` files contain the same triples in Turtle, with the same prefixes.
+The `.rdf` files (RDF/XML) are the reference files: the DRT file contains the SWRL rules. The `.ttl` files contain the same triples in Turtle, with the same prefixes.
 
 The IRIs are persistent and dereferenceable through [w3id.org](https://w3id.org): a browser is redirected to the documentation page of the term, an RDF client (`Accept: text/turtle` or `application/rdf+xml`) to the ontology file. Version IRIs follow the pattern `https://w3id.org/urbanmobility/drt/1.1.0`.
 
@@ -51,11 +51,11 @@ The Transport Disruption ontology itself imports the [Event Ontology](http://mot
 
 ## Opening the ontology in Protégé
 
-Open `ontology/drt.rdf`. The catalog `ontology/catalog-v001.xml`, in the same folder, makes Protégé load the four modules and the imported ontologies from this folder, under their IRIs and version IRIs. Only the Event Ontology and FOAF are loaded from the web.
+Open `ontology/drt.rdf`. The catalog `ontology/catalog-v001.xml`, in the same folder, makes Protégé load the four modules and the imported ontologies from this folder, under their IRIs and version IRIs; it also links the import of SEM in `event.rdf`, written as a file path, to `Sem_Event.rdf`. Only the Event Ontology and FOAF are loaded from the web.
 
 ## SWRL rules of the YeloFlex application
 
-The DRT module contains 17 SWRL rules written for the YeloFlex project, an on-demand transport service operated by autonomous shuttles in La Rochelle (France). They infer the physical state of road segments (comfortable or not), the road segments and stops blocked by events, and the categories of sensitive requests used by the route optimiser. Their thresholds are choices of that application. See [rules.html](rules.html).
+The DRT module contains 17 SWRL rules written for the YeloFlex project, an on-demand transport service operated by autonomous shuttles in La Rochelle (France). They infer the physical state of road segments (comfortable or not), the road segments and stops blocked by events, and the categories of sensitive requests used by the route optimiser. Their thresholds are choices of that application. See the [DRT page](drt.html#rules).
 
 Run them with a reasoner that supports SWRL built-ins (Pellet, or the SWRLTab of Protégé). HermiT does not accept SWRL built-ins.
 
