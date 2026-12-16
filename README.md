@@ -65,7 +65,7 @@ The knowledge graphs, that is the modules populated with their instances, are no
 
 ## How to cite
 
-Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). *Urban-Mobility-Ontology* (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.20054329
+Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). *Urban-Mobility-Ontology* (version 1.1.0). Zenodo. [https://doi.org/10.5281/zenodo.20054329](https://doi.org/10.5281/zenodo.20109155)
 
 ## Licence
 
