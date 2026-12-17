@@ -1,0 +1,55 @@
+# CQ6. Which reservations potentially require replanning due to a disruptive event
+#      affecting their pick-up or drop-off location at the scheduled time?
+#
+# One row per reservation, end of the trip and event. ?blockedSegment is filled when the stop is
+# not hit itself but lies on a blocked road segment. Cancelled reservations are left out.
+# Load spatial_links.ttl with the graph, then run Pellet (Infrastructure:isBlocked is inferred).
+
+PREFIX DRT:            <https://w3id.org/urbanmobility/drt#>
+PREFIX GTFS:           <https://w3id.org/urbanmobility/gtfs#>
+PREFIX Infrastructure: <https://w3id.org/urbanmobility/infrastructure#>
+PREFIX Events:         <https://w3id.org/urbanmobility/event#>
+PREFIX sem:            <http://semanticweb.cs.vu.nl/2009/11/sem/>
+PREFIX geosparql:      <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd:            <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?reservation ?end ?stop ?scheduled ?event ?from ?until ?blockedSegment
+WHERE {
+  # Stops hit by an event, directly or through a blocked road segment
+  ?event a sem:Event ;
+         Events:HasImpact/Events:ImpactsOnPlace ?place ;
+         sem:hasBeginTimeStamp ?t1 ;
+         sem:hasEndTimeStamp ?t2 .
+  BIND(STR(?t1) AS ?from)
+  BIND(STR(?t2) AS ?until)
+  {
+    ?place a GTFS:Stops .
+    BIND(?place AS ?stop)
+  }
+  UNION
+  {
+    ?place a Infrastructure:Road_segment ; Infrastructure:isBlocked true ; geosparql:sfIntersects ?stop .
+    ?stop a GTFS:Stops .
+    BIND(?place AS ?blockedSegment)
+  }
+
+  # Reservations that start or end at this stop
+  {
+    ?trip DRT:Departs_from ?stop .
+    ?reservation DRT:hasTrip ?trip ; DRT:selectedPickupTime ?time .
+    BIND("pick-up" AS ?end)
+  }
+  UNION
+  {
+    ?trip DRT:Arrives_at ?stop .
+    ?reservation DRT:hasTrip ?trip ; DRT:selectedDropoffTime ?time .
+    BIND("drop-off" AS ?end)
+  }
+  ?reservation DRT:status ?status .
+  FILTER(!STRSTARTS(STR(?status), "Cancelled"))
+
+  # The scheduled time falls during the event. A time without offset takes the offset of the event.
+  BIND(IF(REGEX(STR(?time), "(Z|[+-][0-9][0-9]:[0-9][0-9])$"), STR(?time), CONCAT(STR(?time), SUBSTR(?from, 20))) AS ?scheduled)
+  FILTER(xsd:dateTime(?from) <= xsd:dateTime(?scheduled) && xsd:dateTime(?scheduled) <= xsd:dateTime(?until))
+}
+ORDER BY ?from ?reservation ?end

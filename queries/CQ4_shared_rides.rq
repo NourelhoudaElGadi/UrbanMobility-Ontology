@@ -1,0 +1,31 @@
+# CQ4. Which reservations are grouped within the same ride, and which transport
+#      resources are assigned to their fulfilment?
+#
+# One row per ride that serves at least two reservations. Cancelled reservations are left out.
+# A ride is a vehicle run: its reservations may be served together or one after the other.
+# ?pooled counts those whose passengers travel with others (DRT:isShared true).
+
+PREFIX DRT: <https://w3id.org/urbanmobility/drt#>
+
+SELECT ?ride ?vehicle ?driver
+       (COUNT(DISTINCT ?reservation) AS ?served)
+       (COUNT(DISTINCT ?sharedReservation) AS ?pooled)
+       (GROUP_CONCAT(DISTINCT ?name; separator=", ") AS ?reservations)
+WHERE {
+  ?reservation a DRT:Reservation ;
+               DRT:assigned_to ?ride ;
+               DRT:hasTrip ?trip ;
+               DRT:status ?status .
+  FILTER(!STRSTARTS(STR(?status), "Cancelled"))
+  BIND(STRAFTER(STR(?reservation), "#") AS ?name)
+
+  # Reservations whose trip is shared
+  OPTIONAL { ?sharedReservation DRT:hasTrip ?trip . ?trip DRT:isShared true }
+
+  # Resources assigned to the ride
+  OPTIONAL { ?ride DRT:usesVehicle ?vehicle }
+  OPTIONAL { ?ride DRT:operatedBy ?driver }
+}
+GROUP BY ?ride ?vehicle ?driver
+HAVING (COUNT(DISTINCT ?reservation) > 1)
+ORDER BY ?ride

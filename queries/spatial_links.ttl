@@ -1,0 +1,358 @@
+# Spatial links between the modules of UMO, to load with the instance files (before Pellet).
+# 1. Area of each stop: municipality and neighbourhood whose polygon contains the stop.
+# 2. Stops on a road segment: the links that the files give between geometries, restated between
+#    the road segment and the stop, as rule S17 needs them.
+
+@prefix GTFS:           <https://w3id.org/urbanmobility/gtfs#> .
+@prefix Infrastructure: <https://w3id.org/urbanmobility/infrastructure#> .
+@prefix geosparql:      <http://www.opengis.net/ont/geosparql#> .
+
+GTFS:stop_A1003 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_A1447 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_A1448 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_A1455 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_A1841 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy , Infrastructure:MESO_17245_Montroy_06769798ccf1 .
+GTFS:stop_A1842 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy , Infrastructure:MESO_17245_Montroy_06769798ccf1 .
+GTFS:stop_A1844 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy .
+GTFS:stop_A2474 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Cugne_b50d9cb0d725 .
+GTFS:stop_A2475 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_A2476 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_A2899 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_A2901 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_l_Aubertiere_bc198d6c6fb6 .
+GTFS:stop_A2904 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_A2906 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_A2907 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Moulin_Neuf_57fdc7182904 .
+GTFS:stop_A2908 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Pontreau_58293462f1bc .
+GTFS:stop_A2909 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Treuil_Arnaudeau_35e13563fb37 .
+GTFS:stop_A2910 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_les_Touches_ab373cf12c92 .
+GTFS:stop_A3265 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_A3272 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_A411 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_A412 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_A413 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_A4686 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_A4687 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_A4688 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_A4689 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_A4690 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_A5229 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Panoniere_fc66569bb8da .
+GTFS:stop_A5538 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_A5711 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_A5733 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_A5735 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_l_Aumonerie_Ouest_fc8b31be100c .
+GTFS:stop_A5736 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_A5786 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_A5830 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette .
+GTFS:stop_A5831 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_A5954 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_A6566 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_A6838 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_Puyvineux_b9b381d21614 .
+GTFS:stop_A6939 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_A6940 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_A6964 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_A7283 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_A7445 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_A7447 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_A8005 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_A8007 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_A8034 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_A8037 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_A840 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_DRT_0 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_DRT_1 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_DRT_10 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_l_Aumonerie_Ouest_fc8b31be100c .
+GTFS:stop_DRT_11 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_DRT_12 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_l_Aumonerie_Ouest_fc8b31be100c .
+GTFS:stop_DRT_13 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_DRT_14 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette .
+GTFS:stop_DRT_15 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_DRT_16 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_DRT_17 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_DRT_18 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_DRT_19 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_Chassagne_398bf824e5f1 .
+GTFS:stop_DRT_2 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy .
+GTFS:stop_DRT_20 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_DRT_202 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_DRT_204 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy , Infrastructure:MESO_17245_Montroy_06769798ccf1 .
+GTFS:stop_DRT_205 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Treuil_Arnaudeau_35e13563fb37 .
+GTFS:stop_DRT_206 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_DRT_207 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_DRT_208 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_DRT_209 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_DRT_211 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_DRT_214 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette .
+GTFS:stop_DRT_215 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_DRT_216 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_DRT_217 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_DRT_218 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_DRT_22 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_DRT_220 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_DRT_225 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_DRT_229 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_DRT_231 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_DRT_238 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_l_Aubertiere_bc198d6c6fb6 .
+GTFS:stop_DRT_239 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_DRT_24 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_DRT_240 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_DRT_25 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_DRT_27 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_DRT_28 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_DRT_3 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_DRT_30 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_DRT_32 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_DRT_33 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_Puyvineux_b9b381d21614 .
+GTFS:stop_DRT_34 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Moulin_Neuf_57fdc7182904 .
+GTFS:stop_DRT_35 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Moulin_Neuf_57fdc7182904 .
+GTFS:stop_DRT_36 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Pontreau_58293462f1bc .
+GTFS:stop_DRT_37 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_l_Aubertiere_bc198d6c6fb6 .
+GTFS:stop_DRT_39 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_DRT_4 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy , Infrastructure:MESO_17245_Montroy_06769798ccf1 .
+GTFS:stop_DRT_40 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_DRT_41 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_DRT_5 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy .
+GTFS:stop_DRT_6 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_DRT_7 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_DRT_8 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_DRT_9 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_P6000 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6001 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6002 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6004 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_la_Gabardeliere_4d50d0578deb .
+GTFS:stop_P6005 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6007 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6008 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6009 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6200 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6201 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy .
+GTFS:stop_P6202 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy , Infrastructure:MESO_17245_Montroy_06769798ccf1 .
+GTFS:stop_P6203 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy , Infrastructure:MESO_17245_Montroy_06769798ccf1 .
+GTFS:stop_P6204 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy , Infrastructure:MESO_17245_Montroy_06769798ccf1 .
+GTFS:stop_P6205 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy , Infrastructure:MESO_17245_Montroy_06769798ccf1 .
+GTFS:stop_P6208 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Treuil_Arnaudeau_35e13563fb37 .
+GTFS:stop_P6209 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy .
+GTFS:stop_P6211 geosparql:sfWithin Infrastructure:MUNIC_17059_Bourgneuf , Infrastructure:MESO_17059_Bourgneuf_72b0930f7e3e .
+GTFS:stop_P6212 geosparql:sfWithin Infrastructure:MUNIC_17245_Montroy .
+GTFS:stop_P6400 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_P6401 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_P6402 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_P6403 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_P6404 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_P6405 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> .
+GTFS:stop_P6406 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_l_Aubertiere_bc198d6c6fb6 .
+GTFS:stop_P6407 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_l_Aubertiere_bc198d6c6fb6 .
+GTFS:stop_P6408 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Moulin_Neuf_57fdc7182904 .
+GTFS:stop_P6409 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Moulin_Neuf_57fdc7182904 .
+GTFS:stop_P6410 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_le_Pontreau_58293462f1bc .
+GTFS:stop_P6411 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_P6412 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_P6413 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_les_Touches_ab373cf12c92 .
+GTFS:stop_P6414 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_les_Touches_ab373cf12c92 .
+GTFS:stop_P6415 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_P6416 geosparql:sfWithin <https://w3id.org/urbanmobility/infrastructure#MUNIC_17373_Saint_Médard_d'Aunis> , Infrastructure:MESO_17373_Saint_Medard_d_Aunis_c9e02d4546dd .
+GTFS:stop_P6600 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_P6601 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_P6602 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Cugne_b50d9cb0d725 .
+GTFS:stop_P6603 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Cugne_b50d9cb0d725 .
+GTFS:stop_P6604 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_P6605 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_P6606 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_P6608 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Panoniere_fc66569bb8da .
+GTFS:stop_P6609 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_P6610 geosparql:sfWithin Infrastructure:MUNIC_17315_Saint_Christophe , Infrastructure:MESO_17315_Saint_Christophe_b361a5808e85 .
+GTFS:stop_P7000 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette .
+GTFS:stop_P7001 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette .
+GTFS:stop_P7002 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_P7003 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_P7004 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_P7005 geosparql:sfWithin Infrastructure:MUNIC_17109_Clavette , Infrastructure:MESO_17109_Clavette_40db13d8e686 .
+GTFS:stop_P7200 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_Chassagne_398bf824e5f1 .
+GTFS:stop_P7202 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7203 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7204 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7205 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7206 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7207 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_P7208 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7209 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7210 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7211 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7212 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7213 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7214 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_Puyvineux_b9b381d21614 .
+GTFS:stop_P7215 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_Puyvineux_b9b381d21614 .
+GTFS:stop_P7216 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_P7217 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_P7219 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie , Infrastructure:MESO_17194_La_Jarrie_39dc30a8a716 .
+GTFS:stop_P7400 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_P7401 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_P7402 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_P7403 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_P7404 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_P7405 geosparql:sfWithin Infrastructure:MUNIC_17136_Croix_Chapeau , Infrastructure:MESO_17136_Croix_Chapeau_f19abfb3fa63 .
+GTFS:stop_P7610 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_P7615 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_P9400 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9401 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9402 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_P9403 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_P9404 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9405 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_P9406 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_l_Aumonerie_Ouest_fc8b31be100c .
+GTFS:stop_P9407 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9408 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9409 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_l_Aumonerie_Ouest_fc8b31be100c .
+GTFS:stop_P9411 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9412 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9413 geosparql:sfWithin Infrastructure:MUNIC_17194_La_Jarrie .
+GTFS:stop_P9414 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_l_Aumonerie_Ouest_fc8b31be100c .
+GTFS:stop_P9415 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_P9417 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9418 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer , Infrastructure:MESO_17420_Salles_sur_Mer_9868dbd5e84f .
+GTFS:stop_P9419 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_P9420 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+GTFS:stop_P9421 geosparql:sfWithin Infrastructure:MUNIC_17420_Salles_sur_Mer .
+
+Infrastructure:OSM_seg_1051003387_1_F geosparql:sfIntersects GTFS:stop_P6009 .
+Infrastructure:OSM_seg_106568763_3_F geosparql:sfIntersects GTFS:stop_P7206 .
+Infrastructure:OSM_seg_106568763_4_F geosparql:sfIntersects GTFS:stop_A1448 .
+Infrastructure:OSM_seg_106568763_5_B geosparql:sfIntersects GTFS:stop_P7205 .
+Infrastructure:OSM_seg_107422867_3_B geosparql:sfIntersects GTFS:stop_A6940 , GTFS:stop_DRT_22 , GTFS:stop_P7210 , GTFS:stop_P7211 .
+Infrastructure:OSM_seg_107422871_2_B geosparql:sfIntersects GTFS:stop_A6838 , GTFS:stop_P7214 .
+Infrastructure:OSM_seg_107422871_2_F geosparql:sfIntersects GTFS:stop_P7215 .
+Infrastructure:OSM_seg_1125875888_2_B geosparql:sfIntersects GTFS:stop_A8007 , GTFS:stop_P6610 .
+Infrastructure:OSM_seg_1125875888_2_F geosparql:sfIntersects GTFS:stop_P6609 .
+Infrastructure:OSM_seg_113747978_2_F geosparql:sfIntersects GTFS:stop_A1447 .
+Infrastructure:OSM_seg_113984175_2_F geosparql:sfIntersects GTFS:stop_A5786 , GTFS:stop_P9402 , GTFS:stop_P9421 .
+Infrastructure:OSM_seg_1175464662_1_F geosparql:sfIntersects GTFS:stop_DRT_217 .
+Infrastructure:OSM_seg_118764510_1_F geosparql:sfIntersects GTFS:stop_P7401 .
+Infrastructure:OSM_seg_1191168816_1_F geosparql:sfIntersects GTFS:stop_A4689 , GTFS:stop_DRT_17 , GTFS:stop_P7400 .
+Infrastructure:OSM_seg_119765584_12_B geosparql:sfIntersects GTFS:stop_DRT_209 , GTFS:stop_P6416 .
+Infrastructure:OSM_seg_119765584_12_F geosparql:sfIntersects GTFS:stop_A6566 , GTFS:stop_DRT_9 , GTFS:stop_P6415 .
+Infrastructure:OSM_seg_119765584_2_B geosparql:sfIntersects GTFS:stop_DRT_208 , GTFS:stop_P6412 .
+Infrastructure:OSM_seg_119765584_2_F geosparql:sfIntersects GTFS:stop_A7283 , GTFS:stop_DRT_8 , GTFS:stop_P6411 .
+Infrastructure:OSM_seg_119768808_1_F geosparql:sfIntersects GTFS:stop_DRT_40 .
+Infrastructure:OSM_seg_119772222_1_B geosparql:sfIntersects GTFS:stop_P6413 .
+Infrastructure:OSM_seg_119772222_1_F geosparql:sfIntersects GTFS:stop_A2910 .
+Infrastructure:OSM_seg_120236460_1_F geosparql:sfIntersects GTFS:stop_A5735 , GTFS:stop_DRT_10 , GTFS:stop_P9409 .
+Infrastructure:OSM_seg_120239017_1_B geosparql:sfIntersects GTFS:stop_DRT_25 , GTFS:stop_P9404 .
+Infrastructure:OSM_seg_120239017_2_B geosparql:sfIntersects GTFS:stop_A6964 .
+Infrastructure:OSM_seg_120239017_2_F geosparql:sfIntersects GTFS:stop_DRT_225 , GTFS:stop_P9403 .
+Infrastructure:OSM_seg_120239028_2_B geosparql:sfIntersects GTFS:stop_A3265 , GTFS:stop_DRT_24 , GTFS:stop_P9401 .
+Infrastructure:OSM_seg_120239028_2_F geosparql:sfIntersects GTFS:stop_P9400 .
+Infrastructure:OSM_seg_121178769_8_B geosparql:sfIntersects GTFS:stop_A2901 .
+Infrastructure:OSM_seg_121178769_8_F geosparql:sfIntersects GTFS:stop_P6407 .
+Infrastructure:OSM_seg_121297368_2_B geosparql:sfIntersects GTFS:stop_DRT_37 .
+Infrastructure:OSM_seg_121297368_2_F geosparql:sfIntersects GTFS:stop_DRT_238 , GTFS:stop_P6406 .
+Infrastructure:OSM_seg_1216125641_1_B geosparql:sfIntersects GTFS:stop_A7361 , GTFS:stop_P7617 .
+Infrastructure:OSM_seg_1216125641_1_F geosparql:sfIntersects GTFS:stop_P7616 .
+Infrastructure:OSM_seg_123596940_4_B geosparql:sfIntersects GTFS:stop_P9407 .
+Infrastructure:OSM_seg_123596940_5_B geosparql:sfIntersects GTFS:stop_A3272 .
+Infrastructure:OSM_seg_123596940_5_F geosparql:sfIntersects GTFS:stop_DRT_27 , GTFS:stop_P9408 .
+Infrastructure:OSM_seg_124047479_7_F geosparql:sfIntersects GTFS:stop_DRT_239 .
+Infrastructure:OSM_seg_124047810_1_B geosparql:sfIntersects GTFS:stop_A8005 , GTFS:stop_P7207 .
+Infrastructure:OSM_seg_1296058755_1_F geosparql:sfIntersects GTFS:stop_A5047 , GTFS:stop_DRT_23 , GTFS:stop_P5404 .
+Infrastructure:OSM_seg_1303289206_3_B geosparql:sfIntersects GTFS:stop_P6007 .
+Infrastructure:OSM_seg_1303289206_3_F geosparql:sfIntersects GTFS:stop_A8034 , GTFS:stop_P6008 .
+Infrastructure:OSM_seg_1303289208_1_B geosparql:sfIntersects GTFS:stop_DRT_7 .
+Infrastructure:OSM_seg_1303289208_1_F geosparql:sfIntersects GTFS:stop_DRT_207 .
+Infrastructure:OSM_seg_1303289209_2_B geosparql:sfIntersects GTFS:stop_A2476 , GTFS:stop_P6606 .
+Infrastructure:OSM_seg_1313534470_1_B geosparql:sfIntersects GTFS:stop_A1434 , GTFS:stop_P7602 .
+Infrastructure:OSM_seg_1313534470_1_F geosparql:sfIntersects GTFS:stop_P7603 .
+Infrastructure:OSM_seg_1359532863_1_B geosparql:sfIntersects GTFS:stop_DRT_240 , GTFS:stop_P7219 .
+Infrastructure:OSM_seg_148180686_3_B geosparql:sfIntersects GTFS:stop_P6404 .
+Infrastructure:OSM_seg_148180686_3_F geosparql:sfIntersects GTFS:stop_A2906 , GTFS:stop_P6405 .
+Infrastructure:OSM_seg_192244701_4_B geosparql:sfIntersects GTFS:stop_DRT_34 .
+Infrastructure:OSM_seg_192244701_4_F geosparql:sfIntersects GTFS:stop_DRT_35 .
+Infrastructure:OSM_seg_192244701_5_F geosparql:sfIntersects GTFS:stop_A2907 , GTFS:stop_P6408 .
+Infrastructure:OSM_seg_192244701_6_B geosparql:sfIntersects GTFS:stop_P6409 .
+Infrastructure:OSM_seg_192246877_3_B geosparql:sfIntersects GTFS:stop_A2904 , GTFS:stop_P6401 .
+Infrastructure:OSM_seg_192246877_3_F geosparql:sfIntersects GTFS:stop_P6400 .
+Infrastructure:OSM_seg_215356727_4_B geosparql:sfIntersects GTFS:stop_A1842 , GTFS:stop_DRT_204 , GTFS:stop_DRT_4 , GTFS:stop_P6204 .
+Infrastructure:OSM_seg_215356727_5_F geosparql:sfIntersects GTFS:stop_P6205 .
+Infrastructure:OSM_seg_215356728_2_B geosparql:sfIntersects GTFS:stop_A2909 , GTFS:stop_DRT_205 , GTFS:stop_DRT_5 , GTFS:stop_P6209 .
+Infrastructure:OSM_seg_215356728_2_F geosparql:sfIntersects GTFS:stop_P6208 .
+Infrastructure:OSM_seg_227879614_5_B geosparql:sfIntersects GTFS:stop_P7201 .
+Infrastructure:OSM_seg_227879614_5_F geosparql:sfIntersects GTFS:stop_A1443 , GTFS:stop_DRT_19 , GTFS:stop_P7200 .
+Infrastructure:OSM_seg_257566048_3_B geosparql:sfIntersects GTFS:stop_P7213 .
+Infrastructure:OSM_seg_257566048_3_F geosparql:sfIntersects GTFS:stop_A6939 , GTFS:stop_P7212 .
+Infrastructure:OSM_seg_257566050_2_B geosparql:sfIntersects GTFS:stop_A8037 , GTFS:stop_P7216 .
+Infrastructure:OSM_seg_257566050_2_F geosparql:sfIntersects GTFS:stop_P7217 .
+Infrastructure:OSM_seg_25991379_4_F geosparql:sfIntersects GTFS:stop_DRT_0 .
+Infrastructure:OSM_seg_25991381_3_B geosparql:sfIntersects GTFS:stop_A7447 , GTFS:stop_DRT_3 , GTFS:stop_P6005 .
+Infrastructure:OSM_seg_304644120_2_B geosparql:sfIntersects GTFS:stop_A4690 , GTFS:stop_P6605 .
+Infrastructure:OSM_seg_304644120_2_F geosparql:sfIntersects GTFS:stop_DRT_6 , GTFS:stop_P6604 .
+Infrastructure:OSM_seg_305536494_1_F geosparql:sfIntersects GTFS:stop_A1438 , GTFS:stop_P7612 .
+Infrastructure:OSM_seg_305537687_1_F geosparql:sfIntersects GTFS:stop_P7619 .
+Infrastructure:OSM_seg_305546817_1_F geosparql:sfIntersects GTFS:stop_P7606 .
+Infrastructure:OSM_seg_305546817_2_B geosparql:sfIntersects GTFS:stop_A1436 .
+Infrastructure:OSM_seg_305546817_3_B geosparql:sfIntersects GTFS:stop_P7607 .
+Infrastructure:OSM_seg_305550184_12_B geosparql:sfIntersects GTFS:stop_A4687 , GTFS:stop_P9413 .
+Infrastructure:OSM_seg_305550184_12_F geosparql:sfIntersects GTFS:stop_P9414 .
+Infrastructure:OSM_seg_305550184_2_B geosparql:sfIntersects GTFS:stop_P9405 .
+Infrastructure:OSM_seg_305550184_2_F geosparql:sfIntersects GTFS:stop_A4686 , GTFS:stop_DRT_12 , GTFS:stop_P9406 .
+Infrastructure:OSM_seg_305550184_9_B geosparql:sfIntersects GTFS:stop_DRT_13 .
+Infrastructure:OSM_seg_305571866_1_B geosparql:sfIntersects GTFS:stop_A1433 , GTFS:stop_P7600 .
+Infrastructure:OSM_seg_305571866_1_F geosparql:sfIntersects GTFS:stop_P7601 .
+Infrastructure:OSM_seg_305571868_1_F geosparql:sfIntersects GTFS:stop_P7611 .
+Infrastructure:OSM_seg_305735378_1_F geosparql:sfIntersects GTFS:stop_DRT_32 , GTFS:stop_P7202 .
+Infrastructure:OSM_seg_305819051_6_B geosparql:sfIntersects GTFS:stop_A1440 , GTFS:stop_P7620 .
+Infrastructure:OSM_seg_305819051_6_F geosparql:sfIntersects GTFS:stop_P7621 .
+Infrastructure:OSM_seg_305819052_3_B geosparql:sfIntersects GTFS:stop_A1439 , GTFS:stop_P7614 .
+Infrastructure:OSM_seg_305819052_3_F geosparql:sfIntersects GTFS:stop_P7613 .
+Infrastructure:OSM_seg_305844824_7_F geosparql:sfIntersects GTFS:stop_DRT_33 .
+Infrastructure:OSM_seg_305844827_7_B geosparql:sfIntersects GTFS:stop_A1455 , GTFS:stop_P7209 .
+Infrastructure:OSM_seg_305844827_7_F geosparql:sfIntersects GTFS:stop_P7208 .
+Infrastructure:OSM_seg_333091359_7_B geosparql:sfIntersects GTFS:stop_DRT_218 , GTFS:stop_P7404 .
+Infrastructure:OSM_seg_333091359_8_B geosparql:sfIntersects GTFS:stop_A4688 .
+Infrastructure:OSM_seg_333091359_8_F geosparql:sfIntersects GTFS:stop_DRT_18 , GTFS:stop_P7405 .
+Infrastructure:OSM_seg_333461339_1_B geosparql:sfIntersects GTFS:stop_DRT_229 , GTFS:stop_DRT_28 , GTFS:stop_P9412 .
+Infrastructure:OSM_seg_333461339_1_F geosparql:sfIntersects GTFS:stop_A5538 , GTFS:stop_P9411 .
+Infrastructure:OSM_seg_367784012_1_B geosparql:sfIntersects GTFS:stop_DRT_41 .
+Infrastructure:OSM_seg_367784012_1_F geosparql:sfIntersects GTFS:stop_A412 , GTFS:stop_P6000 .
+Infrastructure:OSM_seg_400425709_1_B geosparql:sfIntersects GTFS:stop_DRT_220 .
+Infrastructure:OSM_seg_400425709_1_F geosparql:sfIntersects GTFS:stop_DRT_20 .
+Infrastructure:OSM_seg_400767191_5_B geosparql:sfIntersects GTFS:stop_A1841 , GTFS:stop_P6202 .
+Infrastructure:OSM_seg_458265612_1_B geosparql:sfIntersects GTFS:stop_DRT_211 , GTFS:stop_P9420 .
+Infrastructure:OSM_seg_458265612_1_F geosparql:sfIntersects GTFS:stop_A5711 , GTFS:stop_DRT_11 , GTFS:stop_P9419 .
+Infrastructure:OSM_seg_458265628_1_B geosparql:sfIntersects GTFS:stop_P7608 .
+Infrastructure:OSM_seg_46898758_2_B geosparql:sfIntersects GTFS:stop_DRT_214 , GTFS:stop_P7001 .
+Infrastructure:OSM_seg_46898758_2_F geosparql:sfIntersects GTFS:stop_A5830 , GTFS:stop_DRT_14 , GTFS:stop_P7000 .
+Infrastructure:OSM_seg_46923473_1_F geosparql:sfIntersects GTFS:stop_A3059 .
+Infrastructure:OSM_seg_564055281_6_B geosparql:sfIntersects GTFS:stop_DRT_206 .
+Infrastructure:OSM_seg_564069590_12_B geosparql:sfIntersects GTFS:stop_P7403 .
+Infrastructure:OSM_seg_564069590_12_F geosparql:sfIntersects GTFS:stop_A1003 , GTFS:stop_P7402 .
+Infrastructure:OSM_seg_71244162_5_B geosparql:sfIntersects GTFS:stop_P7609 .
+Infrastructure:OSM_seg_71244162_6_F geosparql:sfIntersects GTFS:stop_A4685 .
+Infrastructure:OSM_seg_713000431_2_F geosparql:sfIntersects GTFS:stop_P6203 .
+Infrastructure:OSM_seg_72451019_4_B geosparql:sfIntersects GTFS:stop_A7445 , GTFS:stop_P7610 .
+Infrastructure:OSM_seg_72451019_5_B geosparql:sfIntersects GTFS:stop_A5736 , GTFS:stop_P7615 .
+Infrastructure:OSM_seg_72451022_1_F geosparql:sfIntersects GTFS:stop_P7618 .
+Infrastructure:OSM_seg_72451043_3_B geosparql:sfIntersects GTFS:stop_P7605 .
+Infrastructure:OSM_seg_72451044_1_B geosparql:sfIntersects GTFS:stop_A5734 , GTFS:stop_P7604 .
+Infrastructure:OSM_seg_748625516_1_B geosparql:sfIntersects GTFS:stop_P6414 .
+Infrastructure:OSM_seg_750223007_2_B geosparql:sfIntersects GTFS:stop_P7204 .
+Infrastructure:OSM_seg_750223007_2_F geosparql:sfIntersects GTFS:stop_A5831 , GTFS:stop_P7203 .
+Infrastructure:OSM_seg_754204754_1_F geosparql:sfIntersects GTFS:stop_P5401 .
+Infrastructure:OSM_seg_754204754_2_B geosparql:sfIntersects GTFS:stop_P5400 .
+Infrastructure:OSM_seg_754204754_8_B geosparql:sfIntersects GTFS:stop_P5402 .
+Infrastructure:OSM_seg_754204754_8_F geosparql:sfIntersects GTFS:stop_A5034 , GTFS:stop_P5403 .
+Infrastructure:OSM_seg_76231313_3_F geosparql:sfIntersects GTFS:stop_P6600 .
+Infrastructure:OSM_seg_76231313_4_B geosparql:sfIntersects GTFS:stop_A2475 , GTFS:stop_P6601 .
+Infrastructure:OSM_seg_76231316_2_B geosparql:sfIntersects GTFS:stop_A2474 , GTFS:stop_P6603 .
+Infrastructure:OSM_seg_76231316_2_F geosparql:sfIntersects GTFS:stop_P6602 .
+Infrastructure:OSM_seg_76616507_2_F geosparql:sfIntersects GTFS:stop_DRT_39 .
+Infrastructure:OSM_seg_79690213_8_B geosparql:sfIntersects GTFS:stop_DRT_30 , GTFS:stop_P9418 .
+Infrastructure:OSM_seg_79690213_8_F geosparql:sfIntersects GTFS:stop_A5733 , GTFS:stop_DRT_231 , GTFS:stop_P9417 .
+Infrastructure:OSM_seg_79813552_10_F geosparql:sfIntersects GTFS:stop_DRT_215 , GTFS:stop_P7002 .
+Infrastructure:OSM_seg_79813552_11_B geosparql:sfIntersects GTFS:stop_DRT_15 , GTFS:stop_P7003 .
+Infrastructure:OSM_seg_79813552_11_F geosparql:sfIntersects GTFS:stop_A840 .
+Infrastructure:OSM_seg_79813552_7_F geosparql:sfIntersects GTFS:stop_DRT_216 , GTFS:stop_P7004 .
+Infrastructure:OSM_seg_79813552_8_B geosparql:sfIntersects GTFS:stop_DRT_16 , GTFS:stop_P7005 .
+Infrastructure:OSM_seg_79813552_8_F geosparql:sfIntersects GTFS:stop_A5954 .
+Infrastructure:OSM_seg_845829870_1_F geosparql:sfIntersects GTFS:stop_P6211 .
+Infrastructure:OSM_seg_845829871_1_F geosparql:sfIntersects GTFS:stop_A1844 , GTFS:stop_P6212 .
+Infrastructure:OSM_seg_86217846_3_B geosparql:sfIntersects GTFS:stop_P6001 .
+Infrastructure:OSM_seg_86217846_3_F geosparql:sfIntersects GTFS:stop_A411 , GTFS:stop_P6002 .
+Infrastructure:OSM_seg_86217848_2_B geosparql:sfIntersects GTFS:stop_DRT_1 .
+Infrastructure:OSM_seg_86217850_6_B geosparql:sfIntersects GTFS:stop_DRT_202 , GTFS:stop_P6200 .
+Infrastructure:OSM_seg_86217850_6_F geosparql:sfIntersects GTFS:stop_A413 , GTFS:stop_DRT_2 , GTFS:stop_P6201 .

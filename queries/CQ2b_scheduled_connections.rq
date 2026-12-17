@@ -1,0 +1,69 @@
+# CQ2 (b). Which scheduled services can complement a given on-demand trip?
+#
+# A scheduled trip is a complement when it reaches the neighbourhood of the pick-up stop during the
+# pick-up window, or leaves the neighbourhood of the drop-off stop during the drop-off window.
+#
+# Parameter: the request, in VALUES. Remove the VALUES line to find the connections of all requests.
+# Load spatial_links.ttl with the graph: it gives the neighbourhood of each stop (geosparql:sfWithin).
+# The timetable ends in January 2025, before the days of the requests: it is read by weekday, in its
+# school-term part (the services valid on 20 November 2024).
+
+PREFIX DRT:            <https://w3id.org/urbanmobility/drt#>
+PREFIX GTFS:           <https://w3id.org/urbanmobility/gtfs#>
+PREFIX Infrastructure: <https://w3id.org/urbanmobility/infrastructure#>
+PREFIX geosparql:      <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd:            <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?reservation ?connection ?route ?routeName ?scheduledTrip ?scheduledStop ?time
+WHERE {
+  {
+    # 1. The request: neighbourhood and time window of its pick-up, then of its drop-off
+    {
+      VALUES ?reservation { DRT:reservation_solver_101868 }
+      ?reservation DRT:hasTrip/DRT:Departs_from/geosparql:sfWithin ?area ;
+                   DRT:selectedPickupTime ?from ;
+                   DRT:latestPickupTime ?until .
+      BIND("before pick-up" AS ?connection) BIND(GTFS:arrival_time AS ?timeProperty)
+    }
+    UNION
+    {
+      VALUES ?reservation { DRT:reservation_solver_101868 }
+      ?reservation DRT:hasTrip/DRT:Arrives_at/geosparql:sfWithin ?area ;
+                   DRT:selectedDropoffTime ?from ;
+                   DRT:latestDropoffTime ?until .
+      BIND("after drop-off" AS ?connection) BIND(GTFS:departure_time AS ?timeProperty)
+    }
+    ?area a Infrastructure:Neighborhood .
+
+    # 2. A scheduled trip that arrives in this neighbourhood, or leaves it, during the time window
+    ?scheduledStop geosparql:sfWithin ?area .
+    ?stopTime GTFS:servesStop ?scheduledStop ;
+              ?timeProperty ?time ;
+              GTFS:stop_sequence ?rank ;
+              GTFS:belongsToTrip ?scheduledTrip .
+    FILTER(SUBSTR(STR(?from), 12, 8) <= STR(?time) && STR(?time) <= SUBSTR(STR(?until), 12, 8))
+  }
+
+  # 3. It runs on the weekday of the request, in the school-term timetable
+  ?scheduledTrip GTFS:hasRoute ?route ;
+                 GTFS:usesService ?service .
+  ?service GTFS:start_date ?firstDay ;
+           GTFS:end_date ?lastDay ;
+           ?weekday ?runs .
+  VALUES (?date ?weekday) {
+    ("2026-02-02" GTFS:monday) ("2026-02-03" GTFS:tuesday) ("2026-02-04" GTFS:wednesday)
+    ("2026-02-05" GTFS:thursday) ("2026-02-06" GTFS:friday)
+  }
+  FILTER(SUBSTR(STR(?from), 1, 10) = ?date && ?runs = 1)
+  FILTER(?firstDay <= "2024-11-20"^^xsd:date && ?lastDay >= "2024-11-20"^^xsd:date)
+  OPTIONAL { ?route GTFS:route_long_name ?routeName }
+
+  # 4. One arrives only after the first stop of a trip, and leaves only before its last stop
+  {
+    SELECT ?scheduledTrip (MIN(?r) AS ?firstRank) (MAX(?r) AS ?lastRank)
+    WHERE { ?s GTFS:belongsToTrip ?scheduledTrip ; GTFS:stop_sequence ?r }
+    GROUP BY ?scheduledTrip
+  }
+  FILTER(IF(?connection = "before pick-up", ?firstRank < ?rank, ?rank < ?lastRank))
+}
+ORDER BY ?reservation DESC(?connection) ?time

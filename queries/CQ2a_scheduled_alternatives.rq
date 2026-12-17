@@ -1,0 +1,69 @@
+# CQ2 (a). Which scheduled services can provide an alternative to a given on-demand trip?
+#
+# A scheduled trip is an alternative when it leaves the neighbourhood of the pick-up stop during the
+# pick-up window, then reaches the neighbourhood of the drop-off stop during the drop-off window.
+#
+# Parameter: the request, in VALUES. Remove the VALUES line to find the alternatives of all requests.
+# Load spatial_links.ttl with the graph: it gives the neighbourhood of each stop (geosparql:sfWithin).
+# The timetable ends in January 2025, before the days of the requests: it is read by weekday, in its
+# school-term part (the services valid on 20 November 2024).
+
+PREFIX DRT:            <https://w3id.org/urbanmobility/drt#>
+PREFIX GTFS:           <https://w3id.org/urbanmobility/gtfs#>
+PREFIX Infrastructure: <https://w3id.org/urbanmobility/infrastructure#>
+PREFIX geosparql:      <http://www.opengis.net/ont/geosparql#>
+PREFIX xsd:            <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?reservation ?route ?routeName ?scheduledTrip
+                ?boardStop ?departure ?alightStop ?arrival
+WHERE {
+  {
+    {
+      # 1. The request: its time windows and the neighbourhoods of its two stops
+      VALUES ?reservation { DRT:reservation_solver_101868 }
+      ?reservation DRT:hasTrip ?trip ;
+                   DRT:selectedPickupTime ?pickupFrom ;
+                   DRT:latestPickupTime ?pickupUntil ;
+                   DRT:selectedDropoffTime ?dropoffFrom ;
+                   DRT:latestDropoffTime ?dropoffUntil .
+      ?trip DRT:Departs_from ?pickupStop ;
+            DRT:Arrives_at ?dropoffStop .
+      ?pickupStop geosparql:sfWithin ?origin .
+      ?origin a Infrastructure:Neighborhood .
+      ?dropoffStop geosparql:sfWithin ?destination .
+      ?destination a Infrastructure:Neighborhood .
+    }
+
+    # 2. A scheduled trip that leaves the first neighbourhood during the pick-up window
+    ?boardStop geosparql:sfWithin ?origin .
+    ?stopTime1 GTFS:servesStop ?boardStop ;
+               GTFS:departure_time ?departure ;
+               GTFS:stop_sequence ?rank1 ;
+               GTFS:belongsToTrip ?scheduledTrip .
+  }
+
+  # 3. Then it reaches the second neighbourhood during the drop-off window
+  ?stopTime2 GTFS:belongsToTrip ?scheduledTrip ;
+             GTFS:stop_sequence ?rank2 ;
+             GTFS:arrival_time ?arrival ;
+             GTFS:servesStop ?alightStop .
+  ?alightStop geosparql:sfWithin ?destination .
+  FILTER(?rank1 < ?rank2)
+  FILTER(SUBSTR(STR(?pickupFrom), 12, 8) <= STR(?departure) && STR(?departure) <= SUBSTR(STR(?pickupUntil), 12, 8))
+  FILTER(SUBSTR(STR(?dropoffFrom), 12, 8) <= STR(?arrival) && STR(?arrival) <= SUBSTR(STR(?dropoffUntil), 12, 8))
+
+  # 4. It runs on the weekday of the request, in the school-term timetable
+  ?scheduledTrip GTFS:hasRoute ?route ;
+                 GTFS:usesService ?service .
+  ?service GTFS:start_date ?firstDay ;
+           GTFS:end_date ?lastDay ;
+           ?weekday ?runs .
+  VALUES (?date ?weekday) {
+    ("2026-02-02" GTFS:monday) ("2026-02-03" GTFS:tuesday) ("2026-02-04" GTFS:wednesday)
+    ("2026-02-05" GTFS:thursday) ("2026-02-06" GTFS:friday)
+  }
+  FILTER(SUBSTR(STR(?pickupFrom), 1, 10) = ?date && ?runs = 1)
+  FILTER(?firstDay <= "2024-11-20"^^xsd:date && ?lastDay >= "2024-11-20"^^xsd:date)
+  OPTIONAL { ?route GTFS:route_long_name ?routeName }
+}
+ORDER BY ?reservation ?departure ?arrival

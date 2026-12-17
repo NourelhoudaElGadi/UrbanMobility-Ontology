@@ -1,0 +1,35 @@
+# CQ3. In which neighbourhoods and municipalities is demand for on-demand
+#      transport concentrated over a given period?
+#
+# Parameters: first and last day of the period, in VALUES (both included).
+# Demand is the number of requests, cancelled ones included, counted at the pick-up stop.
+# Load spatial_links.ttl with the graph: it gives the area of each stop (geosparql:sfWithin).
+# "outside" counts the pick-up stops that lie in no area of that level.
+
+PREFIX DRT:            <https://w3id.org/urbanmobility/drt#>
+PREFIX Infrastructure: <https://w3id.org/urbanmobility/infrastructure#>
+PREFIX geosparql:      <http://www.opengis.net/ont/geosparql#>
+
+SELECT ?level ?area (COUNT(DISTINCT ?reservation) AS ?requests)
+WHERE {
+  VALUES (?firstDay ?lastDay) { ("2025-08-01" "2026-02-06") }
+
+  # Requests of the period and their pick-up stop
+  ?reservation a DRT:Reservation ;
+               DRT:selectedPickupTime ?time ;
+               DRT:hasTrip/DRT:Departs_from ?stop .
+  BIND(SUBSTR(STR(?time), 1, 10) AS ?day)
+  FILTER(?firstDay <= ?day && ?day <= ?lastDay)
+
+  # Municipality and neighbourhood of the stop
+  VALUES (?level ?class) { ("municipality" Infrastructure:Municipalities) ("neighbourhood" Infrastructure:Neighborhood) }
+  OPTIONAL {
+    ?stop geosparql:sfWithin ?zone .
+    ?zone a ?zoneClass ;
+          Infrastructure:Nom_C|Infrastructure:Nom_Q ?name .
+    FILTER(?zoneClass = ?class)
+  }
+  BIND(COALESCE(STR(?name), "outside") AS ?area)
+}
+GROUP BY ?level ?area
+ORDER BY ?level DESC(?requests)

@@ -1,0 +1,41 @@
+# CQ5. Which road segments and stops become unavailable following a disruption,
+#      and which events are responsible for their unavailability?
+#
+# One row per event and unavailable place. Infrastructure:isBlocked and GTFS:isUnavailable are inferred by
+# the SWRL rules: load spatial_links.ttl with the graph, then run Pellet.
+# ?blockedSegment is filled when the stop is unavailable because it lies on a blocked segment (rule S17).
+
+PREFIX GTFS:           <https://w3id.org/urbanmobility/gtfs#>
+PREFIX Infrastructure: <https://w3id.org/urbanmobility/infrastructure#>
+PREFIX Events:         <https://w3id.org/urbanmobility/event#>
+PREFIX sem:            <http://semanticweb.cs.vu.nl/2009/11/sem/>
+PREFIX geosparql:      <http://www.opengis.net/ont/geosparql#>
+
+SELECT DISTINCT ?event ?from ?until ?kind ?unavailable ?blockedSegment
+WHERE {
+  ?event a sem:Event ;
+         Events:HasImpact/Events:ImpactsOnPlace ?place ;
+         sem:hasBeginTimeStamp ?begin ;
+         sem:hasEndTimeStamp ?end .
+  BIND(STR(?begin) AS ?from)
+  BIND(STR(?end) AS ?until)
+  {
+    # Road segment hit by the event
+    ?place a Infrastructure:Road_segment ; Infrastructure:isBlocked true .
+    BIND("road segment" AS ?kind) BIND(?place AS ?unavailable)
+  }
+  UNION
+  {
+    # Stop hit by the event
+    ?place a GTFS:Stops ; GTFS:isUnavailable true .
+    BIND("stop" AS ?kind) BIND(?place AS ?unavailable)
+  }
+  UNION
+  {
+    # Stop on a road segment hit by the event
+    ?place a Infrastructure:Road_segment ; Infrastructure:isBlocked true ; geosparql:sfIntersects ?unavailable .
+    ?unavailable a GTFS:Stops ; GTFS:isUnavailable true .
+    BIND("stop" AS ?kind) BIND(?place AS ?blockedSegment)
+  }
+}
+ORDER BY ?event ?kind ?unavailable

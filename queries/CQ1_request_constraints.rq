@@ -1,0 +1,51 @@
+# CQ1. What are the passenger requirements and spatio-temporal constraints
+#      associated with a given on-demand transport request?
+#
+# Parameter: the request, in VALUES. Remove the VALUES line to list all requests.
+# The classes in ?inferredClasses come from the SWRL rules (run Pellet first).
+
+PREFIX DRT: <https://w3id.org/urbanmobility/drt#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?reservation ?people ?profile ?reducedMobility ?purpose
+                ?pickupStop ?pickupFrom ?pickupUntil
+                ?dropoffStop ?dropoffFrom ?dropoffUntil
+                ?inferredClasses
+WHERE {
+  VALUES ?reservation { DRT:reservation_solver_100009 }
+
+  # Who travels, and why
+  ?reservation DRT:numberOfPeople ?n .
+  BIND(xsd:integer(?n) AS ?people)
+  OPTIONAL { ?reservation DRT:hasPassenger/DRT:userProfile ?profile }
+  OPTIONAL { ?reservation DRT:hasPassenger/DRT:isPMR ?reducedMobility }
+  OPTIONAL { ?reservation DRT:tripPurpose ?purpose }
+
+  # From where to where
+  ?reservation DRT:hasTrip ?trip .
+  ?trip DRT:Departs_from ?pickupStop ;
+        DRT:Arrives_at ?dropoffStop .
+
+  # When: the time windows of the pick-up and of the drop-off
+  ?reservation DRT:selectedPickupTime ?t1 ;
+               DRT:selectedDropoffTime ?t2 .
+  OPTIONAL { ?reservation DRT:latestPickupTime ?t3 }
+  OPTIONAL { ?reservation DRT:latestDropoffTime ?t4 }
+  BIND(STR(?t1) AS ?pickupFrom)
+  BIND(STR(?t2) AS ?dropoffFrom)
+  BIND(STR(?t3) AS ?pickupUntil)
+  BIND(STR(?t4) AS ?dropoffUntil)
+
+  # How the rules characterise the request
+  OPTIONAL {
+    SELECT ?reservation (GROUP_CONCAT(DISTINCT ?className; separator=", ") AS ?inferredClasses)
+    WHERE {
+      VALUES ?class { DRT:TightPickupWindowReservation DRT:TightDropWindowReservation
+                      DRT:ShortNoticeReservation DRT:ComfortSensitiveReservation }
+      ?reservation a ?class .
+      BIND(STRAFTER(STR(?class), "#") AS ?className)
+    }
+    GROUP BY ?reservation
+  }
+}
+ORDER BY ?reservation
