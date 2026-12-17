@@ -267,6 +267,7 @@ table.stats td.num { min-width: 5.5rem; }
 .cq h3 { margin: 0 0 6px; font-size: 1.02rem; }
 .cq-id { font-family: var(--font-mono); font-weight: 600; color: var(--accent); flex: none; }
 .chain li { font-size: .93rem; }
+.cq .chain { margin-bottom: 10px; }
 details.sparql { margin-top: 10px; }
 details.sparql summary { cursor: pointer; font-weight: 700; color: var(--accent); }
 pre { background: var(--code-bg); color: var(--code-ink); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .8rem; line-height: 1.6; margin: 10px 0; }
