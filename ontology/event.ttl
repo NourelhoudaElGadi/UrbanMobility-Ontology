@@ -443,22 +443,21 @@ Events:impact a owl:Class ;
     skos:relatedMatch <http://www.kulttuurisampo.fi/ebkr/quality> .
 
 <https://w3id.org/urbanmobility/event> a owl:Ontology ;
-    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.20054329" ;
+    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039" ;
     dcterms:created "2026-10"^^xsd:gYearMonth ;
     dcterms:creator <https://orcid.org/0000-0002-1599-9326>,
         <https://orcid.org/0000-0002-7792-8953>,
         <https://orcid.org/0009-0000-4334-4557> ;
     dcterms:description "Module of the Urban-Mobility-Ontology that represents disruptive events that may affect urban transport services, such as accidents, roadworks, vehicle breakdowns and road closures, and their impacts on places of the transport network, on actors and on travel plans. It reuses the Simple Event Model (SEM), the Transport Disruption ontology (Dtx), the Event Ontology and OWL-Time."@en ;
-    dcterms:identifier <https://doi.org/10.5281/zenodo.20054329> ;
+    dcterms:identifier <https://doi.org/10.5281/zenodo.25338039> ;
     dcterms:isPartOf <https://w3id.org/urbanmobility/> ;
     dcterms:language "en" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-27"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:title "Urban-Mobility-Ontology: Events and impacts module"@en ;
     vann:preferredNamespacePrefix "Events" ;
     vann:preferredNamespaceUri "https://w3id.org/urbanmobility/event#"^^xsd:anyURI ;
-    owl:imports <file:/C:/Users/nelgad01/Desktop/Ontologie_data_model/Sem_Event.rdf>,
-        <http://purl.org/td/transportdisruption> ;
+    owl:imports <http://purl.org/td/transportdisruption> ;
     owl:versionIRI <https://w3id.org/urbanmobility/event/1.1.0> ;
     owl:versionInfo "1.1.0" ;
     foaf:homepage <https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/event.html> .

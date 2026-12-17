@@ -32,7 +32,7 @@
         <owl:imports rdf:resource="https://w3id.org/urbanmobility/event/1.1.0"/>
         <owl:imports rdf:resource="https://w3id.org/urbanmobility/gtfs/1.1.0"/>
         <owl:imports rdf:resource="https://w3id.org/urbanmobility/infrastructure/1.1.0"/>
-        <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.20054329</dcterms:bibliographicCitation>
+        <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039</dcterms:bibliographicCitation>
         <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#gYearMonth">2024-06</dcterms:created>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-1599-9326"/>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-7792-8953"/>
@@ -44,15 +44,16 @@ The module describes each transport request through its spatial, temporal and in
 The modeling distinguishes between the customer who makes a reservation, the passengers associated with it, the individual trips and the vehicle rides assigned to serve the requested journeys. This distinction makes it possible to represent shared rides while preserving the specific mobility requirements of each reservation.
 
 As the central component of the Urban-Mobility-Ontology, the DRT module integrates passenger demand with the public transport supply (GTFS), the urban environment (Infrastructure) and disruptive events (Events). This integrated representation provides a basis for analyzing passenger mobility needs, identifying alternative public transport services and assessing the impact of disruptions on planned journeys.</dcterms:description>
-        <dcterms:identifier rdf:resource="https://doi.org/10.5281/zenodo.20054329"/>
+        <dcterms:identifier rdf:resource="https://doi.org/10.5281/zenodo.25338039"/>
         <dcterms:isPartOf rdf:resource="https://w3id.org/urbanmobility/"/>
         <dcterms:language>en</dcterms:language>
         <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-27</dcterms:modified>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</dcterms:modified>
         <dcterms:title xml:lang="en">Urban-Mobility-Ontology: DRT core module</dcterms:title>
         <vann:preferredNamespacePrefix>DRT</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://w3id.org/urbanmobility/drt#</vann:preferredNamespaceUri>
         <owl:versionInfo>1.1.0</owl:versionInfo>
+        <foaf:homepage rdf:resource="https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/drt.html"/>
     </owl:Ontology>
     
 
@@ -391,6 +392,18 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
         <rdfs:comment xml:lang="en">Links a reservation to the time interval in which the passenger must be picked up.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/drt"/>
         <rdfs:label xml:lang="en">has pickup time window</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/urbanmobility/drt#hasTrip -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/urbanmobility/drt#hasTrip">
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/drt#Reservation"/>
+        <rdfs:range rdf:resource="https://w3id.org/urbanmobility/drt#Trips"/>
+        <rdfs:comment xml:lang="en">Links a reservation to its associated individual trip, ensuring traceability between transport demand and individual trips when multiple reservations share the same ride.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/drt"/>
+        <rdfs:label xml:lang="en">has trip</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1335,9 +1348,9 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
     <!-- https://w3id.org/urbanmobility/drt#userProfile -->
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/urbanmobility/drt#userProfile">
-        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/drt#Customer"/>
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/drt#Person"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:comment xml:lang="en">Profile of the customer used to adapt the service, for example PMR (person with reduced mobility) or elderly.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Profile of the person used to adapt the service, for example PMR (person with reduced mobility) or elderly.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/drt"/>
         <rdfs:label xml:lang="en">user profile</rdfs:label>
     </owl:DatatypeProperty>
@@ -1680,31 +1693,6 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
-    // Individuals
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-    
-
-
-    <!-- https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/drt.html -->
-
-    <owl:NamedIndividual rdf:about="https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/drt.html"/>
-    
-
-
-    <!-- https://w3id.org/urbanmobility/drt -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/urbanmobility/drt">
-        <foaf:homepage rdf:resource="https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/drt.html"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
     // Annotations
     //
     ///////////////////////////////////////////////////////////////////////////////////////
@@ -1742,10 +1730,10 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
     <rdf:Description rdf:about="urn:swrl:var#s">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="urn:swrl:var#r">
+    <rdf:Description rdf:about="urn:swrl:var#c">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
-    <rdf:Description rdf:about="urn:swrl:var#c">
+    <rdf:Description rdf:about="urn:swrl:var#r">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
     <rdf:Description rdf:about="urn:swrl:var#ds">
@@ -1758,12 +1746,6 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
     <rdf:Description rdf:about="urn:swrl:var#stop">
-        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://w3id.org/urbanmobility/seg">
-        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://w3id.org/urbanmobility/w">
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
     </rdf:Description>
     <rdf:Description rdf:about="urn:swrl:var#st">
@@ -1908,76 +1890,6 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/gtfs#isUnavailable"/>
                         <swrl:argument1 rdf:resource="urn:swrl:var#stop"/>
-                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
-                    </rdf:Description>
-                </rdf:first>
-                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-            </rdf:Description>
-        </swrl:head>
-    </rdf:Description>
-    <rdf:Description>
-        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
-        <rdfs:comment>A road segment whose width is greater than 3.0 is comfortable. (Rule of the YeloFlex application.)</rdfs:comment>
-        <rdfs:label>S8</rdfs:label>
-        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
-        <swrl:body>
-            <rdf:Description>
-                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                <rdf:first>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                        <swrl:classPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#Road_segment"/>
-                        <swrl:argument1 rdf:resource="https://w3id.org/urbanmobility/seg"/>
-                    </rdf:Description>
-                </rdf:first>
-                <rdf:rest>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                        <rdf:first>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#LargeurSegment"/>
-                                <swrl:argument1 rdf:resource="https://w3id.org/urbanmobility/seg"/>
-                                <swrl:argument2 rdf:resource="https://w3id.org/urbanmobility/w"/>
-                            </rdf:Description>
-                        </rdf:first>
-                        <rdf:rest>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                <rdf:first>
-                                    <rdf:Description>
-                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
-                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
-                                        <swrl:arguments>
-                                            <rdf:Description>
-                                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                <rdf:first rdf:resource="https://w3id.org/urbanmobility/w"/>
-                                                <rdf:rest>
-                                                    <rdf:Description>
-                                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                        <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</rdf:first>
-                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                                                    </rdf:Description>
-                                                </rdf:rest>
-                                            </rdf:Description>
-                                        </swrl:arguments>
-                                    </rdf:Description>
-                                </rdf:first>
-                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                            </rdf:Description>
-                        </rdf:rest>
-                    </rdf:Description>
-                </rdf:rest>
-            </rdf:Description>
-        </swrl:body>
-        <swrl:head>
-            <rdf:Description>
-                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                <rdf:first>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#isComfortable"/>
-                        <swrl:argument1 rdf:resource="https://w3id.org/urbanmobility/seg"/>
                         <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
                     </rdf:Description>
                 </rdf:first>
@@ -2374,8 +2286,186 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
     </rdf:Description>
     <rdf:Description>
         <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
-        <rdfs:comment xml:lang="en">A stop impacted by an event whose type is an obstruction is unavailable. (Rule of the YeloFlex application.)</rdfs:comment>
+        <rdfs:comment xml:lang="en">A road segment whose sinuosity is at least 1.25 is uncomfortable. (Rule of the YeloFlex application.)</rdfs:comment>
+        <rdfs:label>S3</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#Road_segment"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#segmentSinuosity"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
+                                <swrl:argument2 rdf:resource="urn:swrl:var#si"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
+                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                                        <swrl:arguments>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                                <rdf:first rdf:resource="urn:swrl:var#si"/>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                                        <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.25</rdf:first>
+                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </swrl:arguments>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#isComfortable"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
+                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</swrl:argument2>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment>A stop impacted by an event whose type is a road closure is unavailable. (Rule of the YeloFlex application.)</rdfs:comment>
         <rdfs:label>S2</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://semanticweb.cs.vu.nl/2009/11/sem/Event"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://semanticweb.cs.vu.nl/2009/11/sem/eventType"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                                <swrl:argument2 rdf:resource="urn:swrl:var#t"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                        <swrl:classPredicate rdf:resource="http://purl.org/td/transportdisruption#RoadClosure"/>
+                                        <swrl:argument1 rdf:resource="urn:swrl:var#t"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/event#HasImpact"/>
+                                                <swrl:argument1 rdf:resource="urn:swrl:var#e"/>
+                                                <swrl:argument2 rdf:resource="urn:swrl:var#i"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                        <swrl:classPredicate rdf:resource="https://w3id.org/urbanmobility/event#PlaceImpact"/>
+                                                        <swrl:argument1 rdf:resource="urn:swrl:var#i"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/event#ImpactsOnPlace"/>
+                                                                <swrl:argument1 rdf:resource="urn:swrl:var#i"/>
+                                                                <swrl:argument2 rdf:resource="urn:swrl:var#s"/>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                        <rdf:rest>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                <rdf:first>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                                        <swrl:classPredicate rdf:resource="https://w3id.org/urbanmobility/gtfs#Stops"/>
+                                                                        <swrl:argument1 rdf:resource="urn:swrl:var#s"/>
+                                                                    </rdf:Description>
+                                                                </rdf:first>
+                                                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                            </rdf:Description>
+                                                        </rdf:rest>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/gtfs#isUnavailable"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#s"/>
+                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment>A stop impacted by an event whose type is an obstruction is unavailable. (Rule of the YeloFlex application.)</rdfs:comment>
+        <rdfs:label>S5</rdfs:label>
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
         <swrl:body>
             <rdf:Description>
@@ -2474,76 +2564,6 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
                         <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/gtfs#isUnavailable"/>
                         <swrl:argument1 rdf:resource="urn:swrl:var#s"/>
                         <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
-                    </rdf:Description>
-                </rdf:first>
-                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-            </rdf:Description>
-        </swrl:head>
-    </rdf:Description>
-    <rdf:Description>
-        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
-        <rdfs:comment xml:lang="en">A road segment whose sinuosity is at least 1.25 is uncomfortable. (Rule of the YeloFlex application.)</rdfs:comment>
-        <rdfs:label>S3</rdfs:label>
-        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
-        <swrl:body>
-            <rdf:Description>
-                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                <rdf:first>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                        <swrl:classPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#Road_segment"/>
-                        <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
-                    </rdf:Description>
-                </rdf:first>
-                <rdf:rest>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                        <rdf:first>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#segmentSinuosity"/>
-                                <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
-                                <swrl:argument2 rdf:resource="urn:swrl:var#si"/>
-                            </rdf:Description>
-                        </rdf:first>
-                        <rdf:rest>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                <rdf:first>
-                                    <rdf:Description>
-                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
-                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
-                                        <swrl:arguments>
-                                            <rdf:Description>
-                                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                <rdf:first rdf:resource="urn:swrl:var#si"/>
-                                                <rdf:rest>
-                                                    <rdf:Description>
-                                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                        <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.25</rdf:first>
-                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                                                    </rdf:Description>
-                                                </rdf:rest>
-                                            </rdf:Description>
-                                        </swrl:arguments>
-                                    </rdf:Description>
-                                </rdf:first>
-                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                            </rdf:Description>
-                        </rdf:rest>
-                    </rdf:Description>
-                </rdf:rest>
-            </rdf:Description>
-        </swrl:body>
-        <swrl:head>
-            <rdf:Description>
-                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                <rdf:first>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#isComfortable"/>
-                        <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
-                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</swrl:argument2>
                     </rdf:Description>
                 </rdf:first>
                 <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
@@ -2651,76 +2671,6 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
                         <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#isBlocked"/>
                         <swrl:argument1 rdf:resource="urn:swrl:var#s"/>
-                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
-                    </rdf:Description>
-                </rdf:first>
-                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-            </rdf:Description>
-        </swrl:head>
-    </rdf:Description>
-    <rdf:Description>
-        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
-        <rdfs:comment xml:lang="en">A road segment whose sinuosity is less than 1.05 is comfortable. (Rule of the YeloFlex application.)</rdfs:comment>
-        <rdfs:label>S5</rdfs:label>
-        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
-        <swrl:body>
-            <rdf:Description>
-                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                <rdf:first>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
-                        <swrl:classPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#Road_segment"/>
-                        <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
-                    </rdf:Description>
-                </rdf:first>
-                <rdf:rest>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                        <rdf:first>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                                <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#segmentSinuosity"/>
-                                <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
-                                <swrl:argument2 rdf:resource="urn:swrl:var#si"/>
-                            </rdf:Description>
-                        </rdf:first>
-                        <rdf:rest>
-                            <rdf:Description>
-                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                                <rdf:first>
-                                    <rdf:Description>
-                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#BuiltinAtom"/>
-                                        <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
-                                        <swrl:arguments>
-                                            <rdf:Description>
-                                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                <rdf:first rdf:resource="urn:swrl:var#si"/>
-                                                <rdf:rest>
-                                                    <rdf:Description>
-                                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-                                                        <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.05</rdf:first>
-                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                                                    </rdf:Description>
-                                                </rdf:rest>
-                                            </rdf:Description>
-                                        </swrl:arguments>
-                                    </rdf:Description>
-                                </rdf:first>
-                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                            </rdf:Description>
-                        </rdf:rest>
-                    </rdf:Description>
-                </rdf:rest>
-            </rdf:Description>
-        </swrl:body>
-        <swrl:head>
-            <rdf:Description>
-                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
-                <rdf:first>
-                    <rdf:Description>
-                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
-                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/infrastructure#isComfortable"/>
-                        <swrl:argument1 rdf:resource="urn:swrl:var#seg"/>
                         <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
                     </rdf:Description>
                 </rdf:first>
@@ -2838,7 +2788,7 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
     </rdf:Description>
     <rdf:Description>
         <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
-        <rdfs:comment xml:lang="en">A reservation made by a customer whose profile is &apos;PMR&apos; (person with reduced mobility) is a comfort-sensitive reservation. (Rule of the YeloFlex application.)</rdfs:comment>
+        <rdfs:comment>A reservation with a passenger whose profile is &apos;PMR&apos; (person with reduced mobility) is a comfort-sensitive reservation. (Rule of the YeloFlex application.)</rdfs:comment>
         <rdfs:label>S14</rdfs:label>
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
         <swrl:body>
@@ -2868,7 +2818,7 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
                                 <rdf:first>
                                     <rdf:Description>
                                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
-                                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/drt#madeBy"/>
+                                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/drt#hasPassenger"/>
                                         <swrl:argument1 rdf:resource="urn:swrl:var#r"/>
                                         <swrl:argument2 rdf:resource="urn:swrl:var#c"/>
                                     </rdf:Description>
@@ -2896,7 +2846,7 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
     </rdf:Description>
     <rdf:Description>
         <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
-        <rdfs:comment xml:lang="en">A reservation made by a customer whose profile is &apos;elderly&apos; is a comfort-sensitive reservation. (Rule of the YeloFlex application.)</rdfs:comment>
+        <rdfs:comment>A reservation with a passenger whose profile is &apos;elderly&apos; is a comfort-sensitive reservation. (Rule of the YeloFlex application.)</rdfs:comment>
         <rdfs:label>S12</rdfs:label>
         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
         <swrl:body>
@@ -2926,7 +2876,7 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
                                 <rdf:first>
                                     <rdf:Description>
                                         <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
-                                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/drt#madeBy"/>
+                                        <swrl:propertyPredicate rdf:resource="https://w3id.org/urbanmobility/drt#hasPassenger"/>
                                         <swrl:argument1 rdf:resource="urn:swrl:var#r"/>
                                         <swrl:argument2 rdf:resource="urn:swrl:var#c"/>
                                     </rdf:Description>

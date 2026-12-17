@@ -351,13 +351,6 @@ DRT:hasDropoffTimeWindow a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
     rdfs:range <http://www.w3.org/2006/time#Interval> .
 
-DRT:hasPassenger a owl:ObjectProperty ;
-    rdfs:label "has passenger"@en ;
-    rdfs:comment "Links a reservation to a passenger who travels under it."@en ;
-    rdfs:domain DRT:Reservation ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
-    rdfs:range DRT:Passenger .
-
 DRT:hasPickupLocation a owl:ObjectProperty ;
     rdfs:label "has pickup location"@en ;
     rdfs:comment "Links a reservation to the requested pickup stop."@en ;
@@ -371,6 +364,13 @@ DRT:hasPickupTimeWindow a owl:ObjectProperty ;
     rdfs:domain DRT:Reservation ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
     rdfs:range <http://www.w3.org/2006/time#Interval> .
+
+DRT:hasTrip a owl:ObjectProperty ;
+    rdfs:label "has trip"@en ;
+    rdfs:comment "Links a reservation to its associated individual trip, ensuring traceability between transport demand and individual trips when multiple reservations share the same ride."@en ;
+    rdfs:domain DRT:Reservation ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
+    rdfs:range DRT:Trips .
 
 DRT:has_Vehicle a owl:ObjectProperty ;
     rdfs:label "has vehicle"@en ;
@@ -699,15 +699,11 @@ Dtx:Obstruction a owl:Class .
 
 Dtx:Plan a owl:Class .
 
-Dtx:RoadClosure a owl:Class .
-
 geosparql:sfIntersects a owl:ObjectProperty .
 
 xsd:duration a rdfs:Datatype .
 
 <http://www.w3.org/2006/time#hasTime> a owl:ObjectProperty .
-
-<https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/drt.html> a owl:NamedIndividual .
 
 <https://orcid.org/0000-0002-1599-9326> rdfs:label "Alain Bouju" .
 
@@ -748,6 +744,13 @@ DRT:includesTrip a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
     rdfs:range DRT:Trips .
 
+DRT:madeBy a owl:ObjectProperty ;
+    rdfs:label "made by"@en ;
+    rdfs:comment "Links a reservation to the customer who made it."@en ;
+    rdfs:domain DRT:Reservation ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
+    rdfs:range DRT:Customer .
+
 DRT:noticeSec a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:label "notice in seconds"@en ;
@@ -768,16 +771,25 @@ GTFS:BookingRule a owl:Class .
 
 Infrastructure:Largeur a owl:DatatypeProperty .
 
+Dtx:RoadClosure a owl:Class .
+
 DRT:ComfortSensitiveReservation a owl:Class ;
     rdfs:label "comfort-sensitive reservation"@en ;
     rdfs:comment "A reservation made for a user with a reduced-mobility (PMR) or elderly profile. Such reservations are comfort-sensitive: accessibility and comfort needs must be taken into account when the service is planned."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
     rdfs:subClassOf DRT:Reservation .
 
+DRT:hasPassenger a owl:ObjectProperty ;
+    rdfs:label "has passenger"@en ;
+    rdfs:comment "Links a reservation to a passenger who travels under it."@en ;
+    rdfs:domain DRT:Reservation ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
+    rdfs:range DRT:Passenger .
+
 DRT:userProfile a owl:DatatypeProperty ;
     rdfs:label "user profile"@en ;
-    rdfs:comment "Profile of the customer used to adapt the service, for example PMR (person with reduced mobility) or elderly."@en ;
-    rdfs:domain DRT:Customer ;
+    rdfs:comment "Profile of the person used to adapt the service, for example PMR (person with reduced mobility) or elderly."@en ;
+    rdfs:domain DRT:Person ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
     rdfs:range xsd:string .
 
@@ -785,17 +797,9 @@ GTFS:FareMedia a owl:Class .
 
 GTFS:FareProduct a owl:Class .
 
-GTFS:isUnavailable a owl:DatatypeProperty .
-
 Infrastructure:IsPartOfStreet a owl:ObjectProperty .
 
-<https://w3id.org/urbanmobility/w> a swrl:Variable .
-
 sem:Actor a owl:Class .
-
-sem:Event a owl:Class .
-
-sem:eventType a owl:ObjectProperty .
 
 <http://www.w3.org/2006/time#Interval> a owl:Class .
 
@@ -805,24 +809,15 @@ DRT:Passenger a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
     rdfs:subClassOf DRT:Person .
 
-DRT:madeBy a owl:ObjectProperty ;
-    rdfs:label "made by"@en ;
-    rdfs:comment "Links a reservation to the customer who made it."@en ;
-    rdfs:domain DRT:Reservation ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
-    rdfs:range DRT:Customer .
+GTFS:isUnavailable a owl:DatatypeProperty .
 
-Events:HasImpact a owl:ObjectProperty .
-
-Events:ImpactsOnPlace a owl:ObjectProperty .
-
-Events:PlaceImpact a owl:Class .
+Infrastructure:LargeurSegment a owl:DatatypeProperty .
 
 Infrastructure:Streets a owl:Class .
 
 Infrastructure:isBlocked a owl:DatatypeProperty .
 
-<https://w3id.org/urbanmobility/seg> a swrl:Variable .
+Infrastructure:segmentSinuosity a owl:DatatypeProperty .
 
 <urn:swrl:var#ds> a swrl:Variable .
 
@@ -830,25 +825,33 @@ Infrastructure:isBlocked a owl:DatatypeProperty .
 
 <urn:swrl:var#stop> a swrl:Variable .
 
-DRT:Driver a owl:Class ;
-    rdfs:label "driver"@en ;
-    rdfs:comment "A person who drives or supervises the vehicle during a ride."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
-    rdfs:subClassOf DRT:Person .
+sem:Event a owl:Class .
 
-Infrastructure:LargeurSegment a owl:DatatypeProperty .
-
-Infrastructure:segmentSinuosity a owl:DatatypeProperty .
-
-<urn:swrl:var#c> a swrl:Variable .
-
-<urn:swrl:var#st> a swrl:Variable .
+sem:eventType a owl:ObjectProperty .
 
 DRT:Customer a owl:Class ;
     rdfs:label "customer"@en ;
     rdfs:comment "A person who books DRT trips. The customer makes the reservation and may travel or book for other passengers."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
     rdfs:subClassOf DRT:Person .
+
+DRT:Driver a owl:Class ;
+    rdfs:label "driver"@en ;
+    rdfs:comment "A person who drives or supervises the vehicle during a ride."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> ;
+    rdfs:subClassOf DRT:Person .
+
+Events:HasImpact a owl:ObjectProperty .
+
+Events:ImpactsOnPlace a owl:ObjectProperty .
+
+Events:PlaceImpact a owl:Class .
+
+Infrastructure:isComfortable a owl:DatatypeProperty .
+
+<urn:swrl:var#c> a swrl:Variable .
+
+<urn:swrl:var#st> a swrl:Variable .
 
 GTFS:Routes a owl:Class .
 
@@ -857,11 +860,13 @@ DRT:Ride a owl:Class ;
     rdfs:comment "A vehicle run of the DRT service. A ride is operated by one driver with one shuttle on a DRT line, and includes the trips of all the passengers served during the run."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> .
 
-Infrastructure:isComfortable a owl:DatatypeProperty .
+<urn:swrl:var#w> a swrl:Variable .
+
+<urn:swrl:var#si> a swrl:Variable .
 
 <urn:swrl:var#t> a swrl:Variable .
 
-<urn:swrl:var#w> a swrl:Variable .
+Infrastructure:Road_segment a owl:Class .
 
 GTFS:Stops a owl:Class .
 
@@ -869,16 +874,12 @@ GTFS:Stops a owl:Class .
 
 <urn:swrl:var#i> a swrl:Variable .
 
-<urn:swrl:var#si> a swrl:Variable .
-
-Infrastructure:Road_segment a owl:Class .
-
-<urn:swrl:var#s> a swrl:Variable .
-
 DRT:Person a owl:Class ;
     rdfs:label "person"@en ;
     rdfs:comment "A person involved in the DRT service: a customer, a passenger, a driver or an administrator."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/drt> .
+
+<urn:swrl:var#s> a swrl:Variable .
 
 <urn:swrl:var#r> a swrl:Variable .
 
@@ -898,9 +899,8 @@ DRT:Reservation a owl:Class ;
             owl:someValuesFrom <http://www.w3.org/2006/time#Interval> ],
         Dtx:Plan .
 
-<https://w3id.org/urbanmobility/drt> a owl:NamedIndividual,
-        owl:Ontology ;
-    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.20054329" ;
+<https://w3id.org/urbanmobility/drt> a owl:Ontology ;
+    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039" ;
     dcterms:created "2024-06"^^xsd:gYearMonth ;
     dcterms:creator <https://orcid.org/0000-0002-1599-9326>,
         <https://orcid.org/0000-0002-7792-8953>,
@@ -912,11 +912,11 @@ The module describes each transport request through its spatial, temporal and in
 The modeling distinguishes between the customer who makes a reservation, the passengers associated with it, the individual trips and the vehicle rides assigned to serve the requested journeys. This distinction makes it possible to represent shared rides while preserving the specific mobility requirements of each reservation.
 
 As the central component of the Urban-Mobility-Ontology, the DRT module integrates passenger demand with the public transport supply (GTFS), the urban environment (Infrastructure) and disruptive events (Events). This integrated representation provides a basis for analyzing passenger mobility needs, identifying alternative public transport services and assessing the impact of disruptions on planned journeys."""@en ;
-    dcterms:identifier <https://doi.org/10.5281/zenodo.20054329> ;
+    dcterms:identifier <https://doi.org/10.5281/zenodo.25338039> ;
     dcterms:isPartOf <https://w3id.org/urbanmobility/> ;
     dcterms:language "en" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-27"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:title "Urban-Mobility-Ontology: DRT core module"@en ;
     vann:preferredNamespacePrefix "DRT" ;
     vann:preferredNamespaceUri "https://w3id.org/urbanmobility/drt#"^^xsd:anyURI ;
@@ -929,139 +929,6 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
     owl:versionIRI <https://w3id.org/urbanmobility/drt/1.1.0> ;
     owl:versionInfo "1.1.0" ;
     foaf:homepage <https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/drt.html> .
-
-[] a swrl:Imp ;
-    rdfs:label "S10" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A reservation whose pickup slack is at most 1,200 seconds (20 minutes) is a tight pickup window reservation. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#r> ;
-                    swrl:classPredicate DRT:Reservation ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#r> ;
-                            swrl:argument2 <urn:swrl:var#s> ;
-                            swrl:propertyPredicate DRT:pickupSlackSec ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:BuiltinAtom ;
-                                    swrl:arguments [ a rdf:List ;
-                                            rdf:first <urn:swrl:var#s> ;
-                                            rdf:rest [ a rdf:List ;
-                                                    rdf:first 1200 ;
-                                                    rdf:rest () ] ] ;
-                                    swrl:builtin swrlb:lessThanOrEqual ] ;
-                            rdf:rest () ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#r> ;
-                    swrl:classPredicate DRT:TightPickupWindowReservation ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S1" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "The width of a street is given to each of its road segments. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:classPredicate Infrastructure:Road_segment ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:IndividualPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#seg> ;
-                            swrl:argument2 <urn:swrl:var#st> ;
-                            swrl:propertyPredicate Infrastructure:IsPartOfStreet ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                                    swrl:argument1 <urn:swrl:var#st> ;
-                                    swrl:argument2 <urn:swrl:var#w> ;
-                                    swrl:propertyPredicate Infrastructure:Largeur ] ;
-                            rdf:rest () ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:argument2 <urn:swrl:var#w> ;
-                    swrl:propertyPredicate Infrastructure:LargeurSegment ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S15" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A road segment whose width is greater than 3.0 and whose sinuosity is less than 1.05 is comfortable. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:classPredicate Infrastructure:Road_segment ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#seg> ;
-                            swrl:argument2 <urn:swrl:var#w> ;
-                            swrl:propertyPredicate Infrastructure:LargeurSegment ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:BuiltinAtom ;
-                                    swrl:arguments [ a rdf:List ;
-                                            rdf:first <urn:swrl:var#w> ;
-                                            rdf:rest [ a rdf:List ;
-                                                    rdf:first 3.0 ;
-                                                    rdf:rest () ] ] ;
-                                    swrl:builtin swrlb:greaterThan ] ;
-                            rdf:rest [ a swrl:AtomList ;
-                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                                            swrl:argument1 <urn:swrl:var#seg> ;
-                                            swrl:argument2 <urn:swrl:var#si> ;
-                                            swrl:propertyPredicate Infrastructure:segmentSinuosity ] ;
-                                    rdf:rest [ a swrl:AtomList ;
-                                            rdf:first [ a swrl:BuiltinAtom ;
-                                                    swrl:arguments [ a rdf:List ;
-                                                            rdf:first <urn:swrl:var#si> ;
-                                                            rdf:rest [ a rdf:List ;
-                                                                    rdf:first 1.05 ;
-                                                                    rdf:rest () ] ] ;
-                                                    swrl:builtin swrlb:lessThan ] ;
-                                            rdf:rest () ] ] ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:argument2 true ;
-                    swrl:propertyPredicate Infrastructure:isComfortable ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S16" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A road segment whose sinuosity is at least 1.05 and less than 1.25 is uncomfortable. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:classPredicate Infrastructure:Road_segment ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#seg> ;
-                            swrl:argument2 <urn:swrl:var#si> ;
-                            swrl:propertyPredicate Infrastructure:segmentSinuosity ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:BuiltinAtom ;
-                                    swrl:arguments [ a rdf:List ;
-                                            rdf:first <urn:swrl:var#si> ;
-                                            rdf:rest [ a rdf:List ;
-                                                    rdf:first 1.05 ;
-                                                    rdf:rest () ] ] ;
-                                    swrl:builtin swrlb:greaterThanOrEqual ] ;
-                            rdf:rest [ a swrl:AtomList ;
-                                    rdf:first [ a swrl:BuiltinAtom ;
-                                            swrl:arguments [ a rdf:List ;
-                                                    rdf:first <urn:swrl:var#si> ;
-                                                    rdf:rest [ a rdf:List ;
-                                                            rdf:first 1.25 ;
-                                                            rdf:rest () ] ] ;
-                                            swrl:builtin swrlb:lessThan ] ;
-                                    rdf:rest () ] ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:argument2 false ;
-                    swrl:propertyPredicate Infrastructure:isComfortable ] ;
-            rdf:rest () ] .
 
 [] a swrl:Imp ;
     rdfs:label "S9" ;
@@ -1107,6 +974,36 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
             rdf:rest () ] .
 
 [] a swrl:Imp ;
+    rdfs:label "S17" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A stop that intersects a blocked road segment is unavailable. (Rule of the YeloFlex application.)"@en ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:classPredicate Infrastructure:Road_segment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#seg> ;
+                            swrl:argument2 true ;
+                            swrl:propertyPredicate Infrastructure:isBlocked ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <urn:swrl:var#seg> ;
+                                    swrl:argument2 <urn:swrl:var#stop> ;
+                                    swrl:propertyPredicate geosparql:sfIntersects ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:ClassAtom ;
+                                            swrl:argument1 <urn:swrl:var#stop> ;
+                                            swrl:classPredicate GTFS:Stops ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <urn:swrl:var#stop> ;
+                    swrl:argument2 true ;
+                    swrl:propertyPredicate GTFS:isUnavailable ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
     rdfs:label "S4" ;
     swrla:isRuleEnabled true ;
     rdfs:comment "A road segment whose width is at most 3.0 is uncomfortable. (Rule of the YeloFlex application.)"@en ;
@@ -1136,148 +1033,9 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
             rdf:rest () ] .
 
 [] a swrl:Imp ;
-    rdfs:label "S6" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A road segment that is part of a street is classified as a street. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:classPredicate Infrastructure:Road_segment ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:IndividualPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#seg> ;
-                            swrl:argument2 <urn:swrl:var#st> ;
-                            swrl:propertyPredicate Infrastructure:IsPartOfStreet ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:ClassAtom ;
-                                    swrl:argument1 <urn:swrl:var#st> ;
-                                    swrl:classPredicate Infrastructure:Streets ] ;
-                            rdf:rest () ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:classPredicate Infrastructure:Streets ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S14" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A reservation made by a customer whose profile is 'PMR' (person with reduced mobility) is a comfort-sensitive reservation. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#r> ;
-                    swrl:classPredicate DRT:Reservation ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#c> ;
-                            swrl:argument2 "PMR" ;
-                            swrl:propertyPredicate DRT:userProfile ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:IndividualPropertyAtom ;
-                                    swrl:argument1 <urn:swrl:var#r> ;
-                                    swrl:argument2 <urn:swrl:var#c> ;
-                                    swrl:propertyPredicate DRT:madeBy ] ;
-                            rdf:rest () ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#r> ;
-                    swrl:classPredicate DRT:ComfortSensitiveReservation ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S13" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A reservation whose drop-off slack is greater than 0 and at most 1,800 seconds (30 minutes) is a tight drop-off window reservation. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#r> ;
-                    swrl:classPredicate DRT:Reservation ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#r> ;
-                            swrl:argument2 <urn:swrl:var#ds> ;
-                            swrl:propertyPredicate DRT:dropoffSlackSec ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:BuiltinAtom ;
-                                    swrl:arguments [ a rdf:List ;
-                                            rdf:first <urn:swrl:var#ds> ;
-                                            rdf:rest [ a rdf:List ;
-                                                    rdf:first 0 ;
-                                                    rdf:rest () ] ] ;
-                                    swrl:builtin swrlb:greaterThan ] ;
-                            rdf:rest [ a swrl:AtomList ;
-                                    rdf:first [ a swrl:BuiltinAtom ;
-                                            swrl:arguments [ a rdf:List ;
-                                                    rdf:first <urn:swrl:var#ds> ;
-                                                    rdf:rest [ a rdf:List ;
-                                                            rdf:first 1800 ;
-                                                            rdf:rest () ] ] ;
-                                            swrl:builtin swrlb:lessThanOrEqual ] ;
-                                    rdf:rest () ] ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#r> ;
-                    swrl:classPredicate DRT:TightDropWindowReservation ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S5" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A road segment whose sinuosity is less than 1.05 is comfortable. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:classPredicate Infrastructure:Road_segment ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#seg> ;
-                            swrl:argument2 <urn:swrl:var#si> ;
-                            swrl:propertyPredicate Infrastructure:segmentSinuosity ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:BuiltinAtom ;
-                                    swrl:arguments [ a rdf:List ;
-                                            rdf:first <urn:swrl:var#si> ;
-                                            rdf:rest [ a rdf:List ;
-                                                    rdf:first 1.05 ;
-                                                    rdf:rest () ] ] ;
-                                    swrl:builtin swrlb:lessThan ] ;
-                            rdf:rest () ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:argument2 true ;
-                    swrl:propertyPredicate Infrastructure:isComfortable ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S12" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A reservation made by a customer whose profile is 'elderly' is a comfort-sensitive reservation. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#r> ;
-                    swrl:classPredicate DRT:Reservation ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#c> ;
-                            swrl:argument2 "elderly" ;
-                            swrl:propertyPredicate DRT:userProfile ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:IndividualPropertyAtom ;
-                                    swrl:argument1 <urn:swrl:var#r> ;
-                                    swrl:argument2 <urn:swrl:var#c> ;
-                                    swrl:propertyPredicate DRT:madeBy ] ;
-                            rdf:rest () ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#r> ;
-                    swrl:classPredicate DRT:ComfortSensitiveReservation ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
     rdfs:label "S2" ;
     swrla:isRuleEnabled true ;
-    rdfs:comment "A stop impacted by an event whose type is an obstruction is unavailable. (Rule of the YeloFlex application.)"@en ;
+    rdfs:comment "A stop impacted by an event whose type is a road closure is unavailable. (Rule of the YeloFlex application.)" ;
     swrl:body [ a swrl:AtomList ;
             rdf:first [ a swrl:ClassAtom ;
                     swrl:argument1 <urn:swrl:var#e> ;
@@ -1290,7 +1048,7 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
                     rdf:rest [ a swrl:AtomList ;
                             rdf:first [ a swrl:ClassAtom ;
                                     swrl:argument1 <urn:swrl:var#t> ;
-                                    swrl:classPredicate Dtx:Obstruction ] ;
+                                    swrl:classPredicate Dtx:RoadClosure ] ;
                             rdf:rest [ a swrl:AtomList ;
                                     rdf:first [ a swrl:IndividualPropertyAtom ;
                                             swrl:argument1 <urn:swrl:var#e> ;
@@ -1315,6 +1073,85 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
                     swrl:argument1 <urn:swrl:var#s> ;
                     swrl:argument2 true ;
                     swrl:propertyPredicate GTFS:isUnavailable ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S1" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "The width of a street is given to each of its road segments. (Rule of the YeloFlex application.)"@en ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:classPredicate Infrastructure:Road_segment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#seg> ;
+                            swrl:argument2 <urn:swrl:var#st> ;
+                            swrl:propertyPredicate Infrastructure:IsPartOfStreet ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 <urn:swrl:var#st> ;
+                                    swrl:argument2 <urn:swrl:var#w> ;
+                                    swrl:propertyPredicate Infrastructure:Largeur ] ;
+                            rdf:rest () ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:argument2 <urn:swrl:var#w> ;
+                    swrl:propertyPredicate Infrastructure:LargeurSegment ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S14" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A reservation with a passenger whose profile is 'PMR' (person with reduced mobility) is a comfort-sensitive reservation. (Rule of the YeloFlex application.)" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#r> ;
+                    swrl:classPredicate DRT:Reservation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#c> ;
+                            swrl:argument2 "PMR" ;
+                            swrl:propertyPredicate DRT:userProfile ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <urn:swrl:var#r> ;
+                                    swrl:argument2 <urn:swrl:var#c> ;
+                                    swrl:propertyPredicate DRT:hasPassenger ] ;
+                            rdf:rest () ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#r> ;
+                    swrl:classPredicate DRT:ComfortSensitiveReservation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S10" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A reservation whose pickup slack is at most 1,200 seconds (20 minutes) is a tight pickup window reservation. (Rule of the YeloFlex application.)"@en ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#r> ;
+                    swrl:classPredicate DRT:Reservation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#r> ;
+                            swrl:argument2 <urn:swrl:var#s> ;
+                            swrl:propertyPredicate DRT:pickupSlackSec ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <urn:swrl:var#s> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 1200 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin swrlb:lessThanOrEqual ] ;
+                            rdf:rest () ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#r> ;
+                    swrl:classPredicate DRT:TightPickupWindowReservation ] ;
             rdf:rest () ] .
 
 [] a swrl:Imp ;
@@ -1354,91 +1191,39 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
             rdf:rest () ] .
 
 [] a swrl:Imp ;
-    rdfs:label "S3" ;
+    rdfs:label "S13" ;
     swrla:isRuleEnabled true ;
-    rdfs:comment "A road segment whose sinuosity is at least 1.25 is uncomfortable. (Rule of the YeloFlex application.)"@en ;
+    rdfs:comment "A reservation whose drop-off slack is greater than 0 and at most 1,800 seconds (30 minutes) is a tight drop-off window reservation. (Rule of the YeloFlex application.)"@en ;
     swrl:body [ a swrl:AtomList ;
             rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:classPredicate Infrastructure:Road_segment ] ;
+                    swrl:argument1 <urn:swrl:var#r> ;
+                    swrl:classPredicate DRT:Reservation ] ;
             rdf:rest [ a swrl:AtomList ;
                     rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#seg> ;
-                            swrl:argument2 <urn:swrl:var#si> ;
-                            swrl:propertyPredicate Infrastructure:segmentSinuosity ] ;
+                            swrl:argument1 <urn:swrl:var#r> ;
+                            swrl:argument2 <urn:swrl:var#ds> ;
+                            swrl:propertyPredicate DRT:dropoffSlackSec ] ;
                     rdf:rest [ a swrl:AtomList ;
                             rdf:first [ a swrl:BuiltinAtom ;
                                     swrl:arguments [ a rdf:List ;
-                                            rdf:first <urn:swrl:var#si> ;
+                                            rdf:first <urn:swrl:var#ds> ;
                                             rdf:rest [ a rdf:List ;
-                                                    rdf:first 1.25 ;
-                                                    rdf:rest () ] ] ;
-                                    swrl:builtin swrlb:greaterThanOrEqual ] ;
-                            rdf:rest () ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:argument2 false ;
-                    swrl:propertyPredicate Infrastructure:isComfortable ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S17" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A stop that intersects a blocked road segment is unavailable. (Rule of the YeloFlex application.)"@en ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <urn:swrl:var#seg> ;
-                    swrl:classPredicate Infrastructure:Road_segment ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <urn:swrl:var#seg> ;
-                            swrl:argument2 true ;
-                            swrl:propertyPredicate Infrastructure:isBlocked ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:IndividualPropertyAtom ;
-                                    swrl:argument1 <urn:swrl:var#seg> ;
-                                    swrl:argument2 <urn:swrl:var#stop> ;
-                                    swrl:propertyPredicate geosparql:sfIntersects ] ;
-                            rdf:rest [ a swrl:AtomList ;
-                                    rdf:first [ a swrl:ClassAtom ;
-                                            swrl:argument1 <urn:swrl:var#stop> ;
-                                            swrl:classPredicate GTFS:Stops ] ;
-                                    rdf:rest () ] ] ] ] ;
-    swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                    swrl:argument1 <urn:swrl:var#stop> ;
-                    swrl:argument2 true ;
-                    swrl:propertyPredicate GTFS:isUnavailable ] ;
-            rdf:rest () ] .
-
-[] a swrl:Imp ;
-    rdfs:label "S8" ;
-    swrla:isRuleEnabled true ;
-    rdfs:comment "A road segment whose width is greater than 3.0 is comfortable. (Rule of the YeloFlex application.)" ;
-    swrl:body [ a swrl:AtomList ;
-            rdf:first [ a swrl:ClassAtom ;
-                    swrl:argument1 <https://w3id.org/urbanmobility/seg> ;
-                    swrl:classPredicate Infrastructure:Road_segment ] ;
-            rdf:rest [ a swrl:AtomList ;
-                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                            swrl:argument1 <https://w3id.org/urbanmobility/seg> ;
-                            swrl:argument2 <https://w3id.org/urbanmobility/w> ;
-                            swrl:propertyPredicate Infrastructure:LargeurSegment ] ;
-                    rdf:rest [ a swrl:AtomList ;
-                            rdf:first [ a swrl:BuiltinAtom ;
-                                    swrl:arguments [ a rdf:List ;
-                                            rdf:first <https://w3id.org/urbanmobility/w> ;
-                                            rdf:rest [ a rdf:List ;
-                                                    rdf:first 3.0 ;
+                                                    rdf:first 0 ;
                                                     rdf:rest () ] ] ;
                                     swrl:builtin swrlb:greaterThan ] ;
-                            rdf:rest () ] ] ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a rdf:List ;
+                                                    rdf:first <urn:swrl:var#ds> ;
+                                                    rdf:rest [ a rdf:List ;
+                                                            rdf:first 1800 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin swrlb:lessThanOrEqual ] ;
+                                    rdf:rest () ] ] ] ] ;
     swrl:head [ a swrl:AtomList ;
-            rdf:first [ a swrl:DatavaluedPropertyAtom ;
-                    swrl:argument1 <https://w3id.org/urbanmobility/seg> ;
-                    swrl:argument2 true ;
-                    swrl:propertyPredicate Infrastructure:isComfortable ] ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#r> ;
+                    swrl:classPredicate DRT:TightDropWindowReservation ] ;
             rdf:rest () ] .
 
 [] a swrl:Imp ;
@@ -1482,5 +1267,205 @@ As the central component of the Urban-Mobility-Ontology, the DRT module integrat
                     swrl:argument1 <urn:swrl:var#s> ;
                     swrl:argument2 true ;
                     swrl:propertyPredicate Infrastructure:isBlocked ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S15" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A road segment whose width is greater than 3.0 and whose sinuosity is less than 1.05 is comfortable. (Rule of the YeloFlex application.)"@en ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:classPredicate Infrastructure:Road_segment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#seg> ;
+                            swrl:argument2 <urn:swrl:var#w> ;
+                            swrl:propertyPredicate Infrastructure:LargeurSegment ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <urn:swrl:var#w> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 3.0 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin swrlb:greaterThan ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 <urn:swrl:var#seg> ;
+                                            swrl:argument2 <urn:swrl:var#si> ;
+                                            swrl:propertyPredicate Infrastructure:segmentSinuosity ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                    swrl:arguments [ a rdf:List ;
+                                                            rdf:first <urn:swrl:var#si> ;
+                                                            rdf:rest [ a rdf:List ;
+                                                                    rdf:first 1.05 ;
+                                                                    rdf:rest () ] ] ;
+                                                    swrl:builtin swrlb:lessThan ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:argument2 true ;
+                    swrl:propertyPredicate Infrastructure:isComfortable ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S5" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A stop impacted by an event whose type is an obstruction is unavailable. (Rule of the YeloFlex application.)" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#e> ;
+                    swrl:classPredicate sem:Event ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#e> ;
+                            swrl:argument2 <urn:swrl:var#t> ;
+                            swrl:propertyPredicate sem:eventType ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:ClassAtom ;
+                                    swrl:argument1 <urn:swrl:var#t> ;
+                                    swrl:classPredicate Dtx:Obstruction ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 <urn:swrl:var#e> ;
+                                            swrl:argument2 <urn:swrl:var#i> ;
+                                            swrl:propertyPredicate Events:HasImpact ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:ClassAtom ;
+                                                    swrl:argument1 <urn:swrl:var#i> ;
+                                                    swrl:classPredicate Events:PlaceImpact ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                            swrl:argument1 <urn:swrl:var#i> ;
+                                                            swrl:argument2 <urn:swrl:var#s> ;
+                                                            swrl:propertyPredicate Events:ImpactsOnPlace ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:ClassAtom ;
+                                                                    swrl:argument1 <urn:swrl:var#s> ;
+                                                                    swrl:classPredicate GTFS:Stops ] ;
+                                                            rdf:rest () ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <urn:swrl:var#s> ;
+                    swrl:argument2 true ;
+                    swrl:propertyPredicate GTFS:isUnavailable ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S6" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A road segment that is part of a street is classified as a street. (Rule of the YeloFlex application.)"@en ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:classPredicate Infrastructure:Road_segment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#seg> ;
+                            swrl:argument2 <urn:swrl:var#st> ;
+                            swrl:propertyPredicate Infrastructure:IsPartOfStreet ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:ClassAtom ;
+                                    swrl:argument1 <urn:swrl:var#st> ;
+                                    swrl:classPredicate Infrastructure:Streets ] ;
+                            rdf:rest () ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:classPredicate Infrastructure:Streets ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S12" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A reservation with a passenger whose profile is 'elderly' is a comfort-sensitive reservation. (Rule of the YeloFlex application.)" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#r> ;
+                    swrl:classPredicate DRT:Reservation ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#c> ;
+                            swrl:argument2 "elderly" ;
+                            swrl:propertyPredicate DRT:userProfile ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 <urn:swrl:var#r> ;
+                                    swrl:argument2 <urn:swrl:var#c> ;
+                                    swrl:propertyPredicate DRT:hasPassenger ] ;
+                            rdf:rest () ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#r> ;
+                    swrl:classPredicate DRT:ComfortSensitiveReservation ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S16" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A road segment whose sinuosity is at least 1.05 and less than 1.25 is uncomfortable. (Rule of the YeloFlex application.)"@en ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:classPredicate Infrastructure:Road_segment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#seg> ;
+                            swrl:argument2 <urn:swrl:var#si> ;
+                            swrl:propertyPredicate Infrastructure:segmentSinuosity ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <urn:swrl:var#si> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 1.05 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin swrlb:greaterThanOrEqual ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a rdf:List ;
+                                                    rdf:first <urn:swrl:var#si> ;
+                                                    rdf:rest [ a rdf:List ;
+                                                            rdf:first 1.25 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin swrlb:lessThan ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:argument2 false ;
+                    swrl:propertyPredicate Infrastructure:isComfortable ] ;
+            rdf:rest () ] .
+
+[] a swrl:Imp ;
+    rdfs:label "S3" ;
+    swrla:isRuleEnabled true ;
+    rdfs:comment "A road segment whose sinuosity is at least 1.25 is uncomfortable. (Rule of the YeloFlex application.)"@en ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:classPredicate Infrastructure:Road_segment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 <urn:swrl:var#seg> ;
+                            swrl:argument2 <urn:swrl:var#si> ;
+                            swrl:propertyPredicate Infrastructure:segmentSinuosity ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a rdf:List ;
+                                            rdf:first <urn:swrl:var#si> ;
+                                            rdf:rest [ a rdf:List ;
+                                                    rdf:first 1.25 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin swrlb:greaterThanOrEqual ] ;
+                            rdf:rest () ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                    swrl:argument1 <urn:swrl:var#seg> ;
+                    swrl:argument2 false ;
+                    swrl:propertyPredicate Infrastructure:isComfortable ] ;
             rdf:rest () ] .
 

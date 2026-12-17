@@ -16,17 +16,17 @@
     <owl:Ontology rdf:about="https://w3id.org/urbanmobility/gtfs">
         <owl:versionIRI rdf:resource="https://w3id.org/urbanmobility/gtfs/1.1.0"/>
         <owl:imports rdf:resource="http://www.opengis.net/ont/geosparql"/>
-        <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.20054329</dcterms:bibliographicCitation>
+        <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039</dcterms:bibliographicCitation>
         <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2024</dcterms:created>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-1599-9326"/>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-7792-8953"/>
         <dcterms:creator rdf:resource="https://orcid.org/0009-0000-4334-4557"/>
         <dcterms:description xml:lang="en">Module of the Urban-Mobility-Ontology that represents scheduled and flexible public transport services according to the General Transit Feed Specification (GTFS): agencies, routes, trips, stops, stop times, service calendars, fares, transfers, booking rules and pickup and drop-off areas (GTFS-Flex). Spatial classes are GeoSPARQL features, so that transport services can be related to their geographical environment.</dcterms:description>
-        <dcterms:identifier rdf:resource="https://doi.org/10.5281/zenodo.20054329"/>
+        <dcterms:identifier rdf:resource="https://doi.org/10.5281/zenodo.25338039"/>
         <dcterms:isPartOf rdf:resource="https://w3id.org/urbanmobility/"/>
         <dcterms:language>en</dcterms:language>
         <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-27</dcterms:modified>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</dcterms:modified>
         <dcterms:source rdf:resource="https://gtfs.org/documentation/schedule/reference/"/>
         <dcterms:title xml:lang="en">Urban-Mobility-Ontology: GTFS service module</dcterms:title>
         <vann:preferredNamespacePrefix>GTFS</vann:preferredNamespacePrefix>
@@ -370,6 +370,19 @@
     
 
 
+    <!-- https://w3id.org/urbanmobility/gtfs#hasDropOffBookingRule -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/urbanmobility/gtfs#hasDropOffBookingRule">
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/urbanmobility/gtfs#hasBookingRule"/>
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/gtfs#StopTimes"/>
+        <rdfs:range rdf:resource="https://w3id.org/urbanmobility/gtfs#BookingRule"/>
+        <rdfs:comment xml:lang="en">Links a stop time record to the booking rule governing on-demand drop-off.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
+        <rdfs:label xml:lang="en">has drop-off booking rule</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://w3id.org/urbanmobility/gtfs#hasEndTimeframeGroup -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/urbanmobility/gtfs#hasEndTimeframeGroup">
@@ -486,6 +499,31 @@
         <rdfs:comment xml:lang="en">Links a stop to its parent station.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
         <rdfs:label xml:lang="en">has parent station</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/urbanmobility/gtfs#hasPickupBookingRule -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/urbanmobility/gtfs#hasPickupBookingRule">
+        <rdfs:subPropertyOf rdf:resource="https://w3id.org/urbanmobility/gtfs#hasBookingRule"/>
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/gtfs#StopTimes"/>
+        <rdfs:range rdf:resource="https://w3id.org/urbanmobility/gtfs#BookingRule"/>
+        <rdfs:comment xml:lang="en">Links a stop time record to the booking rule governing on-demand pickup.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
+        <rdfs:label xml:lang="en">has pickup booking rule</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/urbanmobility/gtfs#hasPriorNoticeService -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/urbanmobility/gtfs#hasPriorNoticeService">
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/gtfs#BookingRule"/>
+        <rdfs:range rdf:resource="https://w3id.org/urbanmobility/gtfs#Calendar"/>
+        <rdfs:comment xml:lang="en">Links a booking rule to the service calendar used to determine the days counted when calculating advance booking deadlines.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
+        <rdfs:label xml:lang="en">has prior notice service</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -618,6 +656,30 @@
         <rdfs:comment xml:lang="en">Links a route to the network it belongs to.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
         <rdfs:label xml:lang="en">part of network</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/urbanmobility/gtfs#servesLocation -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/urbanmobility/gtfs#servesLocation">
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/gtfs#StopTimes"/>
+        <rdfs:range rdf:resource="https://w3id.org/urbanmobility/gtfs#Location"/>
+        <rdfs:comment xml:lang="en">Links a stop time record to the geographical area where pickup or drop-off is available for a flexible transport service.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
+        <rdfs:label xml:lang="en">serves location</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/urbanmobility/gtfs#servesLocationGroup -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/urbanmobility/gtfs#servesLocationGroup">
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/gtfs#StopTimes"/>
+        <rdfs:range rdf:resource="https://w3id.org/urbanmobility/gtfs#LocationGroup"/>
+        <rdfs:comment xml:lang="en">Links a stop time record to a group of predefined stops where pickup or drop-off is available for a flexible transport service.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
+        <rdfs:label xml:lang="en">serves location group</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1605,6 +1667,18 @@
     
 
 
+    <!-- https://w3id.org/urbanmobility/gtfs#location_desc -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/urbanmobility/gtfs#location_desc">
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/gtfs#Location"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Provides a description of the geographical area served by a flexible transport service.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
+        <rdfs:label xml:lang="en">location description</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- https://w3id.org/urbanmobility/gtfs#location_group_id -->
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/urbanmobility/gtfs#location_group_id">
@@ -1625,6 +1699,30 @@
         <rdfs:comment xml:lang="en">Name of the location group.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
         <rdfs:label xml:lang="en">location group name</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/urbanmobility/gtfs#location_id -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/urbanmobility/gtfs#location_id">
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/gtfs#Location"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Identifies a geographical area where pickup or drop-off is available for a flexible transport service.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
+        <rdfs:label xml:lang="en">location ID</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/urbanmobility/gtfs#location_name -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/urbanmobility/gtfs#location_name">
+        <rdfs:domain rdf:resource="https://w3id.org/urbanmobility/gtfs#Location"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Specifies the name of the geographical area where pickup or drop-off is available.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
+        <rdfs:label xml:lang="en">location name</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -2835,12 +2933,6 @@
 
     <owl:Class rdf:about="https://w3id.org/urbanmobility/gtfs#LocationGroup">
         <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
-                <owl:someValuesFrom rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A group of stops where a rider may request a pickup or a drop-off (GTFS-Flex). It corresponds to the file location_groups.txt of the GTFS reference.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
         <rdfs:label xml:lang="en">location group</rdfs:label>
@@ -2904,7 +2996,7 @@
     <!-- https://w3id.org/urbanmobility/gtfs#StopTimes -->
 
     <owl:Class rdf:about="https://w3id.org/urbanmobility/gtfs#StopTimes">
-        <rdfs:comment xml:lang="en">The scheduled time at which a trip serves a stop: arrival time, departure time and position of the stop in the trip. It corresponds to the file stop_times.txt of the GTFS reference.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Represents the scheduled arrival and departure times at a stop along a trip or, in the case of flexible transport services, the time windows during which pickup or drop-off is available at a stop, within a geographical area, or at a group of predefined stops. It corresponds to the stop_times.txt file of the GTFS specification.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/urbanmobility/gtfs"/>
         <rdfs:label xml:lang="en">stop time</rdfs:label>
         <rdfs:seeAlso rdf:resource="https://gtfs.org/documentation/schedule/reference/#stop_timestxt"/>

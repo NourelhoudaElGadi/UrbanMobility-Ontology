@@ -329,29 +329,11 @@ Infrastructure:LongueurSegment a owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range xsd:decimal .
 
-Infrastructure:Macro a owl:NamedIndividual,
-        Infrastructure:GranularityLevel ;
-    rdfs:label "macro level"@en ;
-    rdfs:comment "Macro level of granularity: municipality-level entities, such as municipalities."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
-
-Infrastructure:Meso a owl:NamedIndividual,
-        Infrastructure:GranularityLevel ;
-    rdfs:label "meso level"@en ;
-    rdfs:comment "Meso level of granularity: neighbourhood-level entities, such as neighbourhoods, areas of interest, industrial zones and parking areas."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
-
 Infrastructure:Metro a owl:Class ;
     rdfs:label "metro"@en ;
     rdfs:comment "A metro (urban rail) vehicle."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf Infrastructure:vehicle .
-
-Infrastructure:Micro a owl:NamedIndividual,
-        Infrastructure:GranularityLevel ;
-    rdfs:label "micro level"@en ;
-    rdfs:comment "Micro level of granularity: street-level entities, such as road segments, intersections, streets, road markings, traffic signs and sensors."@en ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
 
 Infrastructure:Nbr_lane a owl:DatatypeProperty ;
     rdfs:label "number of lanes"@en ;
@@ -654,7 +636,7 @@ Infrastructure:connectedToIntersection a owl:ObjectProperty ;
     rdfs:domain Infrastructure:Road_segment ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range Infrastructure:Intersection ;
-    rdfs:subPropertyOf geosparql:sfTouches .
+    rdfs:subPropertyOf geosparql:sfIntersects .
 
 Infrastructure:coordBegin a owl:DatatypeProperty ;
     rdfs:label "start coordinates"@en ;
@@ -697,13 +679,6 @@ Infrastructure:frontsOnStreet a owl:ObjectProperty ;
     rdfs:domain Infrastructure:Building ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range Infrastructure:Streets .
-
-Infrastructure:hasGranularityLevel a owl:ObjectProperty ;
-    rdfs:label "has granularity level"@en ;
-    rdfs:comment "Links an urban entity to its granularity level: Micro, Meso or Macro."@en ;
-    rdfs:domain Infrastructure:UrbanEntity ;
-    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:range Infrastructure:GranularityLevel .
 
 Infrastructure:hasSensor a owl:ObjectProperty ;
     rdfs:label "has sensor"@en ;
@@ -848,10 +823,6 @@ Infrastructure:signOrientation a owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:range xsd:string .
 
-geosparql:sfIntersects a owl:ObjectProperty ;
-    rdfs:domain geosparql:SpatialObject ;
-    rdfs:range geosparql:SpatialObject .
-
 <https://orcid.org/0000-0002-1599-9326> rdfs:label "Alain Bouju" .
 
 <https://orcid.org/0000-0002-7792-8953> rdfs:label "Esma Talhi" .
@@ -866,11 +837,24 @@ Infrastructure:IsPartOfStreet a owl:ObjectProperty ;
     rdfs:range Infrastructure:Streets ;
     rdfs:subPropertyOf geosparql:sfWithin .
 
+Infrastructure:Macro a owl:NamedIndividual,
+        Infrastructure:GranularityLevel ;
+    rdfs:label "macro level"@en ;
+    rdfs:comment "Macro level of granularity: municipality-level entities, such as municipalities."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
+
 Infrastructure:Pedestrians a owl:Class ;
     rdfs:label "pedestrian"@en ;
     rdfs:comment "People walking along streets, crossing roads or using sidewalks."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf Infrastructure:UrbanEntity .
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        Infrastructure:UrbanEntity .
+
+geosparql:sfIntersects a owl:ObjectProperty ;
+    rdfs:domain geosparql:SpatialObject ;
+    rdfs:range geosparql:SpatialObject .
 
 Infrastructure:AreaOfInterest a owl:Class ;
     rdfs:label "area of interest"@en ;
@@ -879,6 +863,9 @@ Infrastructure:AreaOfInterest a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
+        [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Meso ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
         geosparql:Feature,
         Infrastructure:UrbanEntity .
 
@@ -889,6 +876,9 @@ Infrastructure:Charging_station a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
+        [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
         geosparql:Feature,
         Infrastructure:UrbanEntity .
 
@@ -902,7 +892,10 @@ Infrastructure:Obstacles a owl:Class ;
     rdfs:label "obstacle"@en ;
     rdfs:comment "An object or a structure on the street that may block or slow down vehicles or pedestrians."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf geosparql:Feature,
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        geosparql:Feature,
         Infrastructure:UrbanEntity .
 
 Infrastructure:Traffic_light a owl:Class ;
@@ -910,6 +903,10 @@ Infrastructure:Traffic_light a owl:Class ;
     rdfs:comment "A traffic signal that controls the movement of vehicles and pedestrians with red, amber and green lights."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf Infrastructure:Traffic_control .
+
+geosparql:sfTouches a owl:ObjectProperty ;
+    rdfs:domain geosparql:SpatialObject ;
+    rdfs:range geosparql:SpatialObject .
 
 geosparql:wktLiteral a rdfs:Datatype .
 
@@ -920,14 +917,26 @@ Infrastructure:Industrial_Zone a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
+        [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Meso ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
         geosparql:Feature,
         Infrastructure:UrbanEntity .
+
+Infrastructure:Meso a owl:NamedIndividual,
+        Infrastructure:GranularityLevel ;
+    rdfs:label "meso level"@en ;
+    rdfs:comment "Meso level of granularity: neighbourhood-level entities, such as neighbourhoods, areas of interest, industrial zones and parking areas."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
 
 Infrastructure:Parking a owl:Class ;
     rdfs:label "parking area"@en ;
     rdfs:comment "A designated area for parking vehicles, such as a car park or parking spaces."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf geosparql:Feature,
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        geosparql:Feature,
         Infrastructure:UrbanEntity .
 
 Infrastructure:Sidewalk a owl:Class ;
@@ -937,12 +946,11 @@ Infrastructure:Sidewalk a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
+        [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
         geosparql:Feature,
         Infrastructure:UrbanEntity .
-
-geosparql:sfTouches a owl:ObjectProperty ;
-    rdfs:domain geosparql:SpatialObject ;
-    rdfs:range geosparql:SpatialObject .
 
 geosparql:sfWithin a owl:ObjectProperty ;
     rdfs:domain geosparql:SpatialObject ;
@@ -964,6 +972,9 @@ Infrastructure:Intersection a owl:Class ;
     rdfs:comment "A junction where several streets meet, where vehicles and pedestrians follow signage to take the right direction."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
         geosparql:Feature,
@@ -974,6 +985,9 @@ Infrastructure:Municipalities a owl:Class ;
     rdfs:comment "A municipality: the territory of a city or a town, delimited in space and represented by a polygon or a multipolygon. Its identity is given by its spatial extent and its boundaries."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Macro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
         geosparql:Feature,
@@ -986,6 +1000,9 @@ Infrastructure:Traffic_control a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
+        [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
         geosparql:Feature,
         Infrastructure:UrbanEntity .
 
@@ -994,6 +1011,9 @@ Infrastructure:Building a owl:Class ;
     rdfs:comment "A building located along a street."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
         geosparql:Feature,
@@ -1003,14 +1023,20 @@ Infrastructure:Neighborhood a owl:Class ;
     rdfs:label "neighbourhood"@en ;
     rdfs:comment "A geographically delimited urban area that comprises streets, points of interest and other urban infrastructure elements. A neighbourhood is identified by its spatial extent and its boundaries in the adopted urban zoning; a change in geometric precision does not alter its identity when the area represented stays the same."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf geosparql:Feature,
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Meso ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        geosparql:Feature,
         Infrastructure:UrbanEntity .
 
 Infrastructure:Roundabout a owl:Class ;
     rdfs:label "roundabout"@en ;
     rdfs:comment "A roundabout: a circular intersection where traffic flows around a central island."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf geosparql:Feature,
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        geosparql:Feature,
         Infrastructure:UrbanEntity .
 
 Infrastructure:Sensor a owl:Class ;
@@ -1018,6 +1044,9 @@ Infrastructure:Sensor a owl:Class ;
     rdfs:comment "A device that collects traffic data, such as vehicle speed, traffic volume or density on a road."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
         geosparql:Feature,
@@ -1027,14 +1056,20 @@ Infrastructure:Road_markings a owl:Class ;
     rdfs:label "road marking"@en ;
     rdfs:comment "Road surface markings that guide traffic, such as lane lines, crosswalks and directional arrows."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf geosparql:Feature,
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        geosparql:Feature,
         Infrastructure:UrbanEntity .
 
 Infrastructure:vehicle a owl:Class ;
     rdfs:label "vehicle"@en ;
     rdfs:comment "A motorised or non-motorised means of transport used on roads to move people or goods."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
-    rdfs:subClassOf Infrastructure:UrbanEntity .
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        Infrastructure:UrbanEntity .
 
 geosparql:hasGeometry a owl:ObjectProperty ;
     rdfs:domain geosparql:Feature ;
@@ -1043,11 +1078,27 @@ geosparql:hasGeometry a owl:ObjectProperty ;
 geosparql:Geometry a owl:Class ;
     rdfs:subClassOf geosparql:SpatialObject .
 
+Infrastructure:Micro a owl:NamedIndividual,
+        Infrastructure:GranularityLevel ;
+    rdfs:label "micro level"@en ;
+    rdfs:comment "Micro level of granularity: street-level entities, such as road segments, intersections, streets, road markings, traffic signs and sensors."@en ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> .
+
+Infrastructure:hasGranularityLevel a owl:ObjectProperty ;
+    rdfs:label "has granularity level"@en ;
+    rdfs:comment "Links an urban entity to its granularity level: Micro, Meso or Macro."@en ;
+    rdfs:domain Infrastructure:UrbanEntity ;
+    rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
+    rdfs:range Infrastructure:GranularityLevel .
+
 Infrastructure:Road_segment a owl:Class ;
     rdfs:label "road segment"@en ;
     rdfs:comment "A portion of road between two reference points, such as intersections or stops. Its identity is determined by its position, its end points and the segmentation of the road network: correcting its coordinates does not create a new segment, whereas splitting or merging segments does."@en ;
     rdfs:isDefinedBy <https://w3id.org/urbanmobility/infrastructure> ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
+        [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
         geosparql:Feature,
@@ -1068,23 +1119,26 @@ Infrastructure:Streets a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty geosparql:hasGeometry ;
             owl:someValuesFrom geosparql:Geometry ],
+        [ a owl:Restriction ;
+            owl:hasValue Infrastructure:Micro ;
+            owl:onProperty Infrastructure:hasGranularityLevel ],
         geosparql:Feature,
         Infrastructure:UrbanEntity .
 
 geosparql:SpatialObject a owl:Class .
 
 <https://w3id.org/urbanmobility/infrastructure> a owl:Ontology ;
-    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.20054329" ;
+    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039" ;
     dcterms:created "2024-07"^^xsd:gYearMonth ;
     dcterms:creator <https://orcid.org/0000-0002-1599-9326>,
         <https://orcid.org/0000-0002-7792-8953>,
         <https://orcid.org/0009-0000-4334-4557> ;
     dcterms:description "Module of the Urban-Mobility-Ontology that represents the urban environment in which public transport and on-demand transport services operate: road segments, streets, intersections, roundabouts, road markings, traffic controls, sensors, buildings, neighbourhoods and municipalities, together with vehicles and pedestrians. Urban entities are organised in three levels of granularity: micro (street level), meso (neighbourhood level) and macro (municipality level). Spatial classes are GeoSPARQL features."@en ;
-    dcterms:identifier <https://doi.org/10.5281/zenodo.20054329> ;
+    dcterms:identifier <https://doi.org/10.5281/zenodo.25338039> ;
     dcterms:isPartOf <https://w3id.org/urbanmobility/> ;
     dcterms:language "en" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-27"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:title "Urban-Mobility-Ontology: Urban infrastructure module"@en ;
     vann:preferredNamespacePrefix "Infrastructure" ;
     vann:preferredNamespaceUri "https://w3id.org/urbanmobility/infrastructure#"^^xsd:anyURI ;
