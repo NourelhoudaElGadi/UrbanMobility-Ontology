@@ -1709,13 +1709,13 @@ GTFS:Stops a owl:Class ;
         geosparql:Feature .
 
 <https://w3id.org/urbanmobility/gtfs> a owl:Ontology ;
-    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039" ;
+    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25354846" ;
     dcterms:created "2024"^^xsd:gYear ;
     dcterms:creator <https://orcid.org/0000-0002-1599-9326>,
         <https://orcid.org/0000-0002-7792-8953>,
         <https://orcid.org/0009-0000-4334-4557> ;
     dcterms:description "Module of the Urban-Mobility-Ontology that represents scheduled and flexible public transport services according to the General Transit Feed Specification (GTFS): agencies, routes, trips, stops, stop times, service calendars, fares, transfers, booking rules and pickup and drop-off areas (GTFS-Flex). Spatial classes are GeoSPARQL features, so that transport services can be related to their geographical environment."@en ;
-    dcterms:identifier <https://doi.org/10.5281/zenodo.25338039> ;
+    dcterms:identifier <https://doi.org/10.5281/zenodo.25354846> ;
     dcterms:isPartOf <https://w3id.org/urbanmobility/> ;
     dcterms:language "en" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

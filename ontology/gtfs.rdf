@@ -16,13 +16,13 @@
     <owl:Ontology rdf:about="https://w3id.org/urbanmobility/gtfs">
         <owl:versionIRI rdf:resource="https://w3id.org/urbanmobility/gtfs/1.1.0"/>
         <owl:imports rdf:resource="http://www.opengis.net/ont/geosparql"/>
-        <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039</dcterms:bibliographicCitation>
+        <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25354846</dcterms:bibliographicCitation>
         <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#gYear">2024</dcterms:created>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-1599-9326"/>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-7792-8953"/>
         <dcterms:creator rdf:resource="https://orcid.org/0009-0000-4334-4557"/>
         <dcterms:description xml:lang="en">Module of the Urban-Mobility-Ontology that represents scheduled and flexible public transport services according to the General Transit Feed Specification (GTFS): agencies, routes, trips, stops, stop times, service calendars, fares, transfers, booking rules and pickup and drop-off areas (GTFS-Flex). Spatial classes are GeoSPARQL features, so that transport services can be related to their geographical environment.</dcterms:description>
-        <dcterms:identifier rdf:resource="https://doi.org/10.5281/zenodo.25338039"/>
+        <dcterms:identifier rdf:resource="https://doi.org/10.5281/zenodo.25354846"/>
         <dcterms:isPartOf rdf:resource="https://w3id.org/urbanmobility/"/>
         <dcterms:language>en</dcterms:language>
         <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>

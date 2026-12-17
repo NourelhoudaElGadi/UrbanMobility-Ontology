@@ -900,7 +900,7 @@ DRT:Reservation a owl:Class ;
         Dtx:Plan .
 
 <https://w3id.org/urbanmobility/drt> a owl:Ontology ;
-    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039" ;
+    dcterms:bibliographicCitation "Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25354846" ;
     dcterms:created "2024-06"^^xsd:gYearMonth ;
     dcterms:creator <https://orcid.org/0000-0002-1599-9326>,
         <https://orcid.org/0000-0002-7792-8953>,
@@ -912,7 +912,7 @@ The module describes each transport request through its spatial, temporal and in
 The modeling distinguishes between the customer who makes a reservation, the passengers associated with it, the individual trips and the vehicle rides assigned to serve the requested journeys. This distinction makes it possible to represent shared rides while preserving the specific mobility requirements of each reservation.
 
 As the central component of the Urban-Mobility-Ontology, the DRT module integrates passenger demand with the public transport supply (GTFS), the urban environment (Infrastructure) and disruptive events (Events). This integrated representation provides a basis for analyzing passenger mobility needs, identifying alternative public transport services and assessing the impact of disruptions on planned journeys."""@en ;
-    dcterms:identifier <https://doi.org/10.5281/zenodo.25338039> ;
+    dcterms:identifier <https://doi.org/10.5281/zenodo.25354846> ;
     dcterms:isPartOf <https://w3id.org/urbanmobility/> ;
     dcterms:language "en" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

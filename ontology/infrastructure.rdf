@@ -16,13 +16,13 @@
     <owl:Ontology rdf:about="https://w3id.org/urbanmobility/infrastructure">
         <owl:versionIRI rdf:resource="https://w3id.org/urbanmobility/infrastructure/1.1.0"/>
         <owl:imports rdf:resource="http://www.opengis.net/ont/geosparql"/>
-        <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039</dcterms:bibliographicCitation>
+        <dcterms:bibliographicCitation>Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). Urban-Mobility-Ontology (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25354846</dcterms:bibliographicCitation>
         <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#gYearMonth">2024-07</dcterms:created>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-1599-9326"/>
         <dcterms:creator rdf:resource="https://orcid.org/0000-0002-7792-8953"/>
         <dcterms:creator rdf:resource="https://orcid.org/0009-0000-4334-4557"/>
         <dcterms:description xml:lang="en">Module of the Urban-Mobility-Ontology that represents the urban environment in which public transport and on-demand transport services operate: road segments, streets, intersections, roundabouts, road markings, traffic controls, sensors, buildings, neighbourhoods and municipalities, together with vehicles and pedestrians. Urban entities are organised in three levels of granularity: micro (street level), meso (neighbourhood level) and macro (municipality level). Spatial classes are GeoSPARQL features.</dcterms:description>
-        <dcterms:identifier rdf:resource="https://doi.org/10.5281/zenodo.25338039"/>
+        <dcterms:identifier rdf:resource="https://doi.org/10.5281/zenodo.25354846"/>
         <dcterms:isPartOf rdf:resource="https://w3id.org/urbanmobility/"/>
         <dcterms:language>en</dcterms:language>
         <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
