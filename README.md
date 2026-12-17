@@ -72,11 +72,11 @@ Run them with a reasoner that supports SWRL built-ins (Pellet, or the SWRLTab of
 
 ## Competency questions
 
-The folder [`queries/`](queries/) holds the SPARQL queries that answer the six competency questions of the ontology, the links between stops and places that they need, and a script that runs them on the files of the knowledge graph. The [documentation](https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/#cqs) shows each question with its query and an example of result.
+The folder [`queries/`](queries/) holds the SPARQL queries that answer the six competency questions of the ontology, the links between stops and places that they need, and a script that runs them on the files of the knowledge graph. The [documentation](https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/#cqs) shows each question with its query.
 
 ## Knowledge graph
 
-The knowledge graphs, that is the modules populated with their instances, are not in this repository: they are published on Zenodo under the Open Database License (ODbL 1.0). https://doi.org/10.5281/zenodo.25338039
+The knowledge graphs, that is the modules populated with their instances, are not in this repository: they are published on Zenodo under the Open Database License (ODbL 1.0). https://doi.org/10.5281/zenodo.25354846
 
 The real requests of the on-demand service (August 2025) are not released yet, for lack of permission; the simulated requests are.
 
@@ -84,7 +84,7 @@ The documentation gives the [number of instances per class](https://nourelhoudae
 
 ## How to cite
 
-Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). *Urban-Mobility-Ontology* (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25338039
+Nourelhouda El Gadi, Esma Talhi, Alain Bouju (2026). *Urban-Mobility-Ontology* (version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25354846
 
 ## Licence
 
